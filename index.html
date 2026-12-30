@@ -174,14 +174,14 @@ nav.inferior button.ativo{color:var(--blue)}
 
   <!-- ADM -->
   <section id="tela-adm" class="tela">
-    <h1>Administração</h1>
+    <h1>Administração</h1><p class="ajuda">Versão 30/12 19h05 — cadastros corrigidos</p>
     <div class="cartao" id="adm-cadastro-box">
       <b>👩‍💼 Cadastro da ADM</b>
       <p class="ajuda">O primeiro cadastro é você, o ADM principal. Depois, dentro desta página, você pode adicionar outros ADMs ou trocar quem administra. Só quem já é ADM consegue alterar esta lista.</p>
       <label>Nome da ADM<input id="adm-nome-cadastro" placeholder="Ex.: Maria Souza"></label>
       <label>E-mail Google da ADM<input id="adm-email-cadastro" type="email" placeholder="adm@gmail.com"></label>
       <button class="btn btn-principal btn-bloco" id="btn-adm-cadastrar" type="button">Cadastrar ADM</button>
-      <div id="lista-adms" style="margin-top:10px"></div>
+      <p class="ajuda" id="adm-cadastro-status"></p><div id="lista-adms" style="margin-top:10px"></div>
     </div>
     <div class="cartao" id="adm-login">
       <b>🔐 Entrar com e-mail do Google</b>
@@ -200,7 +200,7 @@ nav.inferior button.ativo{color:var(--blue)}
         <label>Nome do motorista<input id="mot-nome" placeholder="Ex.: Carlos Silva"></label>
         <label>E-mail de login do motorista<input id="mot-email" type="email" placeholder="motorista@email.com"></label>
         <button class="btn btn-principal btn-bloco" id="btn-mot-salvar" type="button">Cadastrar motorista</button>
-        <div id="lista-motoristas" style="margin-top:10px"></div>
+        <p class="ajuda" id="mot-status"></p><div id="lista-motoristas" style="margin-top:10px"></div>
       </div>
     <div id="adm-painel" hidden>
       <div class="cartao">
@@ -808,9 +808,9 @@ async function sincronizar(){
 }
 $("btn-mot-salvar").onclick=async()=>{
   const nome=$("mot-nome").value.trim(),email=$("mot-email").value.trim().toLowerCase();
-  if(!nome||!email){alert("Informe nome e e-mail do motorista.");return}
+  if(!nome||!email||!email.includes("@")){$("mot-status").textContent="⚠️ Informe nome e e-mail válido do motorista.";return}
   db.motoristas.push({id:uid(),nome,email});salvar();desenharAdm();
-  $("mot-nome").value="";$("mot-email").value="";
+  $("mot-nome").value="";$("mot-email").value="";$("mot-status").textContent="✅ Motorista cadastrado: "+nome;
   if(sessao)await sincronizar().catch(()=>{});
 };
 function meuMotorista(){
@@ -955,7 +955,7 @@ aplicarTema();desenharTudo();
 
 db.adms=db.adms||[];
 function desenharAdms(){const el=$("lista-adms");if(!el)return;el.innerHTML=db.adms.length?db.adms.map((a,i)=>`<div class="item"><b>${a.nome}${a.principal?" (ADM principal)":""}</b><br><small>${a.email}</small> <button class="btn" data-del-adm="${i}">Excluir</button></div>`).join(""):"<p class='ajuda'>Nenhuma ADM cadastrada ainda.</p>";el.querySelectorAll("[data-del-adm]").forEach(b=>b.onclick=()=>{if(confirm("Excluir esta ADM?")){db.adms.splice(+b.dataset.delAdm,1);salvar();desenharAdms()}})}
-$("btn-adm-cadastrar").onclick=()=>{const nome=$("adm-nome-cadastro").value.trim(),email=$("adm-email-cadastro").value.trim().toLowerCase();if(!nome||!email.includes("@")){alert("Preencha nome e e-mail válido do ADM.");return}if(db.adms.length&&!(sessao&&sessao.user&&db.adms.some(a=>a.email===sessao.user.email))){alert("Só um ADM já cadastrado, entrando com o e-mail dele, pode adicionar ou trocar ADMs.");return}if(db.adms.some(a=>a.email===email)){alert("Esse ADM já está cadastrado.");return}const primeiro=!db.adms.length;db.adms.push({nome,email,principal:primeiro});salvar();$("adm-nome-cadastro").value="";$("adm-email-cadastro").value="";desenharAdms();alert(primeiro?("Você é o ADM principal: "+nome):("ADM adicionado: "+nome))};
+$("btn-adm-cadastrar").onclick=()=>{const nome=$("adm-nome-cadastro").value.trim(),email=$("adm-email-cadastro").value.trim().toLowerCase(),st=$("adm-cadastro-status");if(!nome||!email.includes("@")){st.textContent="⚠️ Preencha nome e e-mail válido do ADM.";return}const existente=db.adms.find(a=>a.email===email);if(existente){existente.nome=nome;salvar();desenharAdms();st.textContent="✅ ADM atualizado: "+nome+" ("+email+")";$("adm-nome-cadastro").value="";$("adm-email-cadastro").value="";return}if(db.adms.length&&!(sessao&&sessao.user&&db.adms.some(a=>a.email===sessao.user.email))){st.textContent="⚠️ Para adicionar outro ADM, entre primeiro com o e-mail do ADM principal no bloco de login abaixo.";return}db.adms.push({nome,email});salvar();$("adm-nome-cadastro").value="";$("adm-email-cadastro").value="";desenharAdms();st.textContent="✅ ADM adicionado: "+nome};
 desenharAdms();
 
 
