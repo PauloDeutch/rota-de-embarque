@@ -174,7 +174,7 @@ nav.inferior button.ativo{color:var(--blue)}
 
   <!-- ADM -->
   <section id="tela-adm" class="tela">
-    <h1>Administração</h1><p class="ajuda">Versão 30/12 19h05 — cadastros corrigidos</p>
+    <h1>Administração</h1><p class="ajuda">Versão 30/12 19h08 — cadastros corrigidos</p>
     <div class="cartao" id="adm-cadastro-box">
       <b>👩‍💼 Cadastro da ADM</b>
       <p class="ajuda">O primeiro cadastro é você, o ADM principal. Depois, dentro desta página, você pode adicionar outros ADMs ou trocar quem administra. Só quem já é ADM consegue alterar esta lista.</p>
@@ -765,12 +765,7 @@ mostrar=function(nome){mostrarComGPS(nome);if(nome==="itinerario")setTimeout(ati
 db.motoristas=db.motoristas||[];
 let sessao=JSON.parse(localStorage.getItem("rotaSessao")||"null");
 let sbCfg=JSON.parse(localStorage.getItem("rotaSupabase")||"{}");
-$("sb-url").value=sbCfg.url||"";$("sb-anon").value=sbCfg.anon||"";
-$("btn-sb-salvar").onclick=()=>{
-  sbCfg={url:$("sb-url").value.trim().replace(/\/$/,""),anon:$("sb-anon").value.trim()};
-  localStorage.setItem("rotaSupabase",JSON.stringify(sbCfg));
-  $("adm-status").textContent="Conexão salva. Agora entre com e-mail e senha.";
-};
+
 async function sbFetch(caminho,opcoes={}){
   const r=await fetch(sbCfg.url+caminho,{...opcoes,headers:{
     "apikey":sbCfg.anon,"Content-Type":"application/json",
