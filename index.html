@@ -191,7 +191,7 @@ nav.inferior button.ativo{color:var(--blue)}
   </section>
   <!-- ADM -->
   <section id="tela-adm" class="tela">
-    <div class="cartao" style="background:linear-gradient(135deg,#071a33,#0b3d91);color:#fff"><h1 style="color:#fff;margin:0">🔐 Painel ADM</h1><p style="margin:6px 0 0">Área separada de administração: ADMs, motoristas, funcionários e envio de itinerários.</p><p style="margin:4px 0 0;font-size:13px;opacity:.85">Versão 30/12 19h12</p></div>
+    <div class="cartao" style="background:linear-gradient(135deg,#071a33,#0b3d91);color:#fff"><h1 style="color:#fff;margin:0">🔐 Painel ADM</h1><p style="margin:6px 0 0">Entre como ADM para cadastrar motoristas e enviar itinerários. Cada motorista acessa somente a página dele, sem conflito.</p><p style="margin:4px 0 0;font-size:13px;opacity:.85">Versão 30/12 19h12</p></div>
     <div class="cartao" id="adm-cadastro-box">
       <b>👩‍💼 Cadastro da ADM</b>
       <p class="ajuda">O primeiro cadastro é você, o ADM principal. Depois, dentro desta página, você pode adicionar outros ADMs ou trocar quem administra. Só quem já é ADM consegue alterar esta lista.</p>
@@ -1005,6 +1005,20 @@ $("btn-mot-login").onclick=()=>{
 const desenharTudoMotorista=desenharTudo;
 desenharTudo=function(){desenharTudoMotorista();desenharAreaMotorista()};
 desenharAreaMotorista();
+
+// ---------- Entrada única da ADM: cadastros só depois do login ADM ----------
+function aplicarPortaAdm(){
+  const email=sessao&&sessao.user?sessao.user.email:"";
+  const ehAdm=!!(email&&(db.adms||[]).some(a=>a.email===email));
+  const cadastro=$("adm-cadastro-box"),motoristas=$("adm-motoristas-box"),painel=$("adm-painel");
+  if(cadastro)cadastro.style.display=ehAdm?"":"none";
+  if(motoristas)motoristas.style.display=ehAdm?"":"none";
+  if(painel)painel.hidden=!ehAdm;
+  const login=$("adm-login");if(login)login.hidden=ehAdm;
+}
+const desenharTudoPorta=desenharTudo;
+desenharTudo=function(){desenharTudoPorta();aplicarPortaAdm()};
+aplicarPortaAdm();
 </script>
 </body>
 </html>
