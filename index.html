@@ -172,9 +172,26 @@ nav.inferior button.ativo{color:var(--blue)}
     <p id="historico-vazio" class="ajuda" hidden>Nenhum registro ainda.</p>
   </section>
 
+  <!-- MOTORISTA -->
+  <section id="tela-motorista" class="tela">
+    <div class="cartao" style="background:linear-gradient(135deg,#071a33,#0b3d91);color:#fff">
+      <h1 style="color:#fff;margin:0">🚐 Área do Motorista</h1>
+      <p style="margin:6px 0 0">Entre com seu e-mail para ver somente os seus itinerários já cadastrados pela ADM.</p>
+    </div>
+    <div class="cartao">
+      <b>Entrar como motorista</b>
+      <label>Seu e-mail de login<input id="mot-login-email" type="email" placeholder="motorista@email.com"></label>
+      <button class="btn btn-principal btn-bloco" id="btn-mot-login" type="button">Entrar e ver meus itinerários</button>
+      <p class="ajuda" id="mot-login-status"></p>
+    </div>
+    <div class="cartao">
+      <b>🗓️ Meus itinerários cadastrados</b>
+      <div id="mot-itinerarios"><p class="ajuda">Entre com seu e-mail para carregar seus itinerários.</p></div>
+    </div>
+  </section>
   <!-- ADM -->
   <section id="tela-adm" class="tela">
-    <h1>Administração</h1><p class="ajuda">Versão 30/12 19h08 — cadastros corrigidos</p>
+    <div class="cartao" style="background:linear-gradient(135deg,#071a33,#0b3d91);color:#fff"><h1 style="color:#fff;margin:0">🔐 Painel ADM</h1><p style="margin:6px 0 0">Área separada de administração: ADMs, motoristas, funcionários e envio de itinerários.</p><p style="margin:4px 0 0;font-size:13px;opacity:.85">Versão 30/12 19h12</p></div>
     <div class="cartao" id="adm-cadastro-box">
       <b>👩‍💼 Cadastro da ADM</b>
       <p class="ajuda">O primeiro cadastro é você, o ADM principal. Depois, dentro desta página, você pode adicionar outros ADMs ou trocar quem administra. Só quem já é ADM consegue alterar esta lista.</p>
@@ -263,7 +280,7 @@ nav.inferior button.ativo{color:var(--blue)}
   <button data-tela="itinerario" type="button"><i>🗺️</i>Itinerário</button>
   <button data-tela="funcionarios" type="button"><i>👥</i>Funcionários</button>
   <button data-tela="historico" type="button"><i>🕘</i>Histórico</button>
-  <button data-tela="adm" type="button"><i>🔐</i>ADM</button>
+  <button data-tela="motorista" type="button"><i>🚐</i>Motorista</button><button data-tela="adm" type="button"><i>🔐</i>ADM</button>
   <button data-tela="config" type="button"><i>⚙️</i>Config.</button>
 </nav>
 
@@ -960,6 +977,34 @@ db.adms=db.adms||[];
 if(!db.adms.some(a=>a.email===EMAIL_CHEFE)){db.adms.unshift({nome:"ADM principal",email:EMAIL_CHEFE,principal:true});salvar()}
 desenharAdms();
 
+
+// ---------- Área do Motorista separada ----------
+function desenharAreaMotorista(){
+  const el=$("mot-itinerarios");if(!el)return;
+  const eu=meuMotorista();
+  if(!eu){el.innerHTML='<p class="ajuda">Entre com o e-mail cadastrado pela ADM para ver seus itinerários.</p>';return}
+  const hoje=hojeISO();
+  const funcs=db.funcionarios.filter(f=>f.motoristaId===eu.id).sort((a,b)=>a.horario.localeCompare(b.horario));
+  const envios=(db.envios||[]).filter(e=>e.motoristaId===eu.id);
+  let h='<p><b>🚐 '+esc(eu.nome)+'</b> · '+esc(eu.email)+'</p>';
+  h+='<b>Itinerário de hoje</b>';
+  const hojeLista=funcs.filter(f=>trabalhaEm(f,hoje));
+  h+=hojeLista.length?hojeLista.map((f,i)=>'<div class="item-lista"><div class="info"><b>'+(i+1)+'. ⏰ '+esc(f.horario.slice(0,5))+' · '+esc(f.nome)+'</b><div>'+esc(f.endereco)+'</div></div></div>').join(""):'<p class="ajuda">Nenhum embarque cadastrado para hoje.</p>';
+  h+='<b style="display:block;margin-top:14px">Itinerários enviados pela ADM</b>';
+  h+=envios.length?envios.map(e=>'<div class="item-lista"><div class="info"><b>'+esc(e.data)+' · '+esc(e.horario)+' · '+esc(e.tipo)+'</b><div>'+(e.funcionarioIds||[]).length+' passageiro(s)</div></div></div>').join(""):'<p class="ajuda">Nenhum envio registrado ainda.</p>';
+  el.innerHTML=h;
+}
+$("btn-mot-login").onclick=()=>{
+  const email=$("mot-login-email").value.trim().toLowerCase();
+  const eu=db.motoristas.find(m=>m.email===email);
+  if(!eu){$("mot-login-status").textContent="⚠️ E-mail não encontrado. Peça para a ADM cadastrar você como motorista.";return}
+  entrarComEmail(email,eu.nome);
+  $("mot-login-status").textContent="✅ Bem-vindo, "+eu.nome+". Seus itinerários estão abaixo.";
+  desenharAreaMotorista();
+};
+const desenharTudoMotorista=desenharTudo;
+desenharTudo=function(){desenharTudoMotorista();desenharAreaMotorista()};
+desenharAreaMotorista();
 </script>
 </body>
 </html>
