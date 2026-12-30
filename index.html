@@ -1,74 +1,683 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101b2d">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c32">
 <title>Itinerário Pro | Gestão de transporte e embarques</title>
 <meta name="description" content="Plataforma de gestão de itinerários, escalas e embarques de funcionários.">
 <style>
-:root{--navy:#101b2d;--navy2:#17263d;--blue:#3478f6;--cyan:#50c7d9;--bg:#f3f6fb;--ink:#182338;--muted:#718096;--line:#e5eaf2;--green:#16865d;--red:#d94d58;--amber:#b7791f;--white:#fff;--shadow:0 12px 35px #192c4710}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:var(--navy);color:#fff;padding:25px 17px;display:flex;flex-direction:column;z-index:5}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 28px}.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;font-size:20px;font-weight:900}.brand strong{font-size:17px;letter-spacing:.7px}.brand small{display:block;color:#9db0cc;font-size:10px;letter-spacing:1.3px}.navlabel{font-size:10px;color:#8294af;text-transform:uppercase;letter-spacing:1.5px;padding:9px 12px}.nav button{width:100%;border:0;background:transparent;color:#b9c6d9;text-align:left;padding:11px 13px;border-radius:10px;margin:3px 0;display:flex;align-items:center;gap:12px}.nav button:hover,.nav button.active{background:#ffffff16;color:white}.nav .ico{width:19px;text-align:center;font-size:16px}.sidebottom{margin-top:auto;border-top:1px solid #ffffff20;padding:15px 9px 0;color:#94a5bf;font-size:12px}.main{margin-left:250px;min-height:100vh}.topbar{height:72px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:4}.crumb{font-weight:700;font-size:15px}.topright{display:flex;align-items:center;gap:15px}.avatar{width:34px;height:34px;border-radius:50%;background:#e6efff;color:#245fca;display:grid;place-items:center;font-weight:800}.content{padding:30px;max-width:1400px;margin:auto}.pagehead{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase}.pagehead h1{margin:4px 0 5px;font-size:26px;letter-spacing:-.7px}.sub{color:var(--muted);margin:0}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:700;display:inline-flex;align-items:center;gap:7px}.btn:hover{filter:brightness(.98);transform:translateY(-1px)}.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}.btn.good{background:#e8f7f0;border-color:#c8ebdc;color:var(--green)}.btn.danger{background:#fff0f1;border-color:#f6d2d5;color:var(--red)}.btn.small{padding:6px 9px;font-size:12px}.grid{display:grid;gap:17px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:20px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}.stat{display:flex;justify-content:space-between;align-items:flex-start}.stat .label{color:var(--muted);font-size:12px}.stat .num{font-size:27px;font-weight:800;margin-top:6px;letter-spacing:-1px}.stat .symbol{width:38px;height:38px;border-radius:11px;background:#edf3ff;color:var(--blue);display:grid;place-items:center;font-size:18px}.layout2{grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr)}.sectiontitle{font-size:15px;font-weight:800;margin:0 0 15px}.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field label{font-size:12px;font-weight:700;color:#526078}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid #dce3ee;border-radius:8px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#78a3fb;box-shadow:0 0 0 3px #3478f614}.field textarea{resize:vertical;min-height:72px}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.formgrid .full{grid-column:1/-1}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;white-space:nowrap}th{text-align:left;color:#78859a;font-size:11px;text-transform:uppercase;letter-spacing:.6px;padding:11px 10px;border-bottom:1px solid var(--line)}td{padding:13px 10px;border-bottom:1px solid #edf0f5;font-size:13px}tr:last-child td{border:0}.person{font-weight:750}.muted{color:var(--muted)}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:99px;font-size:11px;font-weight:800;background:#edf2f8;color:#53647b}.pill.green{background:#e8f7f0;color:var(--green)}.pill.red{background:#fff0f1;color:var(--red)}.pill.amber{background:#fff6e6;color:var(--amber)}.timeline{position:relative;padding-left:24px}.timeline:before{content:"";position:absolute;left:8px;top:11px;bottom:20px;width:2px;background:#e2e9f4}.stop{position:relative;padding:0 0 18px 12px}.stop:before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;background:#fff;border:3px solid var(--blue);border-radius:50%;z-index:1}.stop.done:before{border-color:var(--green);background:var(--green)}.stophead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.stopname{font-weight:800}.stopaddress{color:var(--muted);font-size:12px;margin:3px 0}.stopactions{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.empty{padding:30px 15px;text-align:center;color:var(--muted)}.empty b{display:block;color:var(--ink);margin-bottom:5px}.tabs{display:flex;gap:7px;border-bottom:1px solid var(--line);margin-bottom:17px}.tabs button{border:0;background:none;padding:10px 13px;color:var(--muted);font-weight:750;border-bottom:2px solid transparent}.tabs button.active{color:var(--blue);border-color:var(--blue)}.notice{padding:12px 14px;border-radius:10px;background:#eef5ff;color:#345a95;font-size:12px;margin-bottom:15px}.notice.warn{background:#fff7e8;color:#8b651d}.notice.success{background:#eaf8f1;color:#23724e}.modalback{position:fixed;inset:0;background:#0c1729a8;z-index:20;display:grid;place-items:center;padding:15px}.modal{background:#fff;width:min(650px,100%);max-height:90vh;overflow:auto;border-radius:16px;padding:22px;box-shadow:0 25px 80px #0004}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}.modalhead h2{font-size:18px;margin:0}.x{border:0;background:#f0f3f8;border-radius:8px;width:32px;height:32px}.toast{position:fixed;right:20px;bottom:20px;background:#15243b;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:40;max-width:calc(100vw - 40px)}.loginwrap{min-height:100vh;background:linear-gradient(135deg,#101b2d,#1b3657);display:grid;place-items:center;padding:20px}.loginbox{background:#fff;width:min(420px,100%);border-radius:18px;padding:30px;box-shadow:0 30px 90px #0004}.loginbrand{text-align:center;margin-bottom:25px}.loginbrand .brandmark{margin:0 auto 12px;width:54px;height:54px}.loginbrand h1{font-size:22px;margin:0}.loginbrand p{color:var(--muted);margin:4px 0}.loginbox .field{margin-bottom:14px}.loginbox .btn{width:100%;justify-content:center;margin-top:8px}.loginhint{font-size:11px;color:var(--muted);text-align:center;margin-top:17px}.mobiletoggle{display:none}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.day{border:1px solid var(--line);border-radius:8px;min-height:58px;padding:6px;font-size:11px}.day.work{background:#eaf7f0;border-color:#c8ebd9}.day.off{background:#f3f5f8}.day.ft{background:#fff4df;border-color:#f5dfb3}.day b{display:block;font-size:13px}.day small{display:block;margin-top:3px;color:#607087}.employee-card{display:flex;justify-content:space-between;align-items:center;gap:12px}.actions{display:flex;gap:6px;flex-wrap:wrap}.footnote{font-size:11px;color:var(--muted);margin-top:15px}
-@media(max-width:950px){.sidebar{width:215px}.main{margin-left:215px}.stats{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}.content{padding:22px}}
-@media(max-width:680px){.sidebar{width:260px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:62px;padding:0 15px}.mobiletoggle{display:inline-flex}.content{padding:18px 13px}.pagehead{flex-direction:column}.pagehead h1{font-size:23px}.stats{gap:9px}.card{padding:14px}.stat .num{font-size:23px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.stophead{flex-direction:column}.topright .rolelabel{display:none}}
-
-/* ITINERÁRIO PRO — camada visual profissional */
-:root{--navy:#101c32;--navy2:#182a46;--blue:#2563eb;--cyan:#38bdf8;--bg:#f5f7fb;--ink:#172338;--muted:#66758b;--line:#e6ebf2;--green:#13845b;--red:#c83f50;--amber:#a66b13;--shadow:0 8px 28px rgba(20,38,66,.055)}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:-.01em;background:linear-gradient(180deg,#f7f9fc 0%,#f2f5fa 100%)}
-.sidebar{background:linear-gradient(180deg,#101b30 0%,#142744 100%);padding:26px 16px;box-shadow:8px 0 28px rgba(13,27,49,.08)}
-.brand{padding:4px 10px 30px}.brandmark{border-radius:13px;background:linear-gradient(145deg,#3b82f6,#22b8cf);box-shadow:0 7px 18px rgba(37,99,235,.28)}
-.brand strong{font-size:16px;letter-spacing:1.15px}.brand small{font-size:9px;letter-spacing:1.55px}
-.navlabel{font-size:9px;letter-spacing:1.7px}.nav button{padding:12px 13px;border-radius:11px;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease,transform .18s ease}.nav button:hover{transform:translateX(2px)}.nav button.active{background:linear-gradient(90deg,rgba(59,130,246,.24),rgba(59,130,246,.08));box-shadow:inset 3px 0 #60a5fa;color:#fff}
-.main{background:transparent}.topbar{height:70px;padding:0 34px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e8edf4}.crumb{font-size:14px;font-weight:750;color:#24344d}.avatar{background:linear-gradient(145deg,#e6efff,#dbeafe);color:#2459b8;border:1px solid #cbdcf9}
-.content{padding:32px 34px;max-width:1500px}.pagehead{align-items:center;margin-bottom:25px}.eyebrow{font-size:10px;letter-spacing:1.8px;color:#4776c9}.pagehead h1{font-size:29px;font-weight:780;letter-spacing:-1.1px;color:#14233a;margin-top:5px}.sub{font-size:13px;color:#78869a}
-.card{border:1px solid #e7ecf3;border-radius:16px;padding:20px;box-shadow:0 5px 22px rgba(25,45,76,.045);transition:box-shadow .18s ease}.card:hover{box-shadow:0 9px 28px rgba(25,45,76,.065)}.stats{gap:14px;margin-bottom:20px}.stat{min-height:112px;align-items:center}.stat .label{font-size:11px;font-weight:650;letter-spacing:.2px}.stat .num{font-size:30px;color:#15243b}.stat .symbol{width:42px;height:42px;border-radius:13px;background:#eff5ff;color:#326bd0}
-.btn{border-radius:9px;padding:9px 14px;font-size:12px;font-weight:750;transition:all .16s ease}.btn:hover{filter:none;transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,43,75,.09)}.btn.primary{background:linear-gradient(135deg,#2563eb,#3478f6);border-color:#2563eb;box-shadow:0 5px 12px rgba(37,99,235,.16)}.btn.good{background:#eaf7f1;color:#11734f;border-color:#cdebdc}.btn.danger{background:#fff1f2;color:#bd3445;border-color:#f4d4d8}.btn.small{font-size:11px;padding:7px 10px}
-.field label{font-size:11px;letter-spacing:.1px;color:#53627a}.field input,.field select,.field textarea{border-color:#dce4ef;border-radius:9px;padding:10px 12px;font-size:13px}.field input:focus,.field select:focus,.field textarea:focus{border-color:#6b9bf3;box-shadow:0 0 0 3px rgba(52,120,246,.1)}
-.tablewrap{border:1px solid #edf0f5;border-radius:11px}table{border-collapse:separate;border-spacing:0}th{background:#f8fafd;color:#748198;font-size:10px;letter-spacing:.8px;padding:12px 13px}td{padding:13px;font-size:12px;color:#35445a}tbody tr:hover td{background:#fbfcfe}tbody tr:last-child td:first-child{border-bottom-left-radius:10px}tbody tr:last-child td:last-child{border-bottom-right-radius:10px}.person{color:#1b2b43;font-weight:750}
-.pill{font-size:10px;letter-spacing:.15px;padding:5px 9px}.timeline{padding-left:27px}.timeline:before{left:8px;background:linear-gradient(#8db5f8,#dfe7f2)}.stop{padding-bottom:22px}.stop:before{width:12px;height:12px;left:-24px;border-width:3px;box-shadow:0 0 0 4px #f4f7fc}.stopname{font-size:14px;color:#1b2b43}.stopaddress{font-size:12px;color:#77859a}.stopactions{gap:8px;margin-top:10px}
-.notice{border:1px solid #dce9ff;background:#f2f7ff;color:#365b91;border-radius:11px;padding:12px 14px}.notice.warn{border-color:#f3e4c7;background:#fff9ed;color:#8c651e}.notice.success{border-color:#d4ecdf;background:#effaf4;color:#24744f}.tabs{gap:4px}.tabs button{font-size:12px;padding:11px 14px}.tabs button.active{color:#2563eb}
-.modal{border:1px solid #e7ecf3;border-radius:18px;padding:24px;box-shadow:0 28px 90px rgba(8,20,40,.25)}.modalhead h2{font-size:19px;color:#182840}.x{color:#53647b}.toast{border:1px solid rgba(255,255,255,.12);background:#14243c;padding:13px 17px;border-radius:12px;font-size:13px}
-.loginwrap{position:relative;overflow:hidden;grid-template-columns:minmax(0,1fr) minmax(360px,460px);gap:clamp(30px,8vw,130px);padding:clamp(24px,6vw,90px);background:radial-gradient(circle at 18% 22%,rgba(56,189,248,.16),transparent 28%),radial-gradient(circle at 55% 82%,rgba(37,99,235,.18),transparent 32%),linear-gradient(135deg,#0b172b,#142c4b 62%,#17385b)}
+:root{--navy:#101c32;--navy2:#182a46;--blue:#2563eb;--cyan:#38bdf8;--bg:#f5f7fb;--ink:#172338;--muted:#66758b;--line:#e6ebf2;--green:#13845b;--red:#c83f50;--amber:#a66b13;--white:#fff;--shadow:0 5px 22px rgba(25,45,76,.045)}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#f7f9fc 0%,#f2f5fa 100%);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;letter-spacing:-.01em}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.shell{min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:250px;background:linear-gradient(180deg,#101b30 0%,#142744 100%);color:#fff;padding:26px 16px;display:flex;flex-direction:column;z-index:5;box-shadow:8px 0 28px rgba(13,27,49,.08)}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 30px}
+.brandmark{width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,#3b82f6,#22b8cf);display:grid;place-items:center;font-size:20px;font-weight:900;box-shadow:0 7px 18px rgba(37,99,235,.28)}
+.brand strong{font-size:16px;letter-spacing:1.15px}
+.brand small{display:block;color:#9db0cc;font-size:9px;letter-spacing:1.55px}
+.navlabel{font-size:9px;color:#8294af;text-transform:uppercase;letter-spacing:1.7px;padding:9px 12px}
+.nav button{width:100%;border:0;background:transparent;color:#b9c6d9;text-align:left;padding:12px 13px;border-radius:11px;margin:3px 0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav button:hover{background:#ffffff16;color:#fff;transform:translateX(2px)}
+.nav button.active{background:linear-gradient(90deg,rgba(59,130,246,.24),rgba(59,130,246,.08));box-shadow:inset 3px 0 #60a5fa;color:#fff}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.sidebottom{margin-top:auto;border-top:1px solid #ffffff20;padding:15px 9px 0;color:#94a5bf;font-size:12px}
+.main{margin-left:250px;min-height:100vh}
+.topbar{height:70px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-bottom:1px solid #e8edf4;display:flex;align-items:center;justify-content:space-between;padding:0 34px;position:sticky;top:0;z-index:4}
+.crumb{font-weight:750;font-size:14px;color:#24344d}
+.topright{display:flex;align-items:center;gap:15px}
+.avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#e6efff,#dbeafe);color:#2459b8;border:1px solid #cbdcf9;display:grid;place-items:center;font-weight:800}
+.content{padding:32px 34px;max-width:1500px;margin:auto}
+.pagehead{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:25px}
+.eyebrow{color:#4776c9;font-size:10px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase}
+.pagehead h1{margin:5px 0 5px;font-size:29px;font-weight:780;letter-spacing:-1.1px;color:#14233a}
+.sub{color:var(--muted);margin:0;font-size:13px}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 14px;border-radius:9px;font-size:12px;font-weight:750;display:inline-flex;align-items:center;gap:7px;transition:all .16s ease;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(22,43,75,.09)}
+.btn.primary{background:linear-gradient(135deg,#2563eb,#3478f6);border-color:#2563eb;color:#fff;box-shadow:0 5px 12px rgba(37,99,235,.16)}
+.btn.dark{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.good{background:#eaf7f1;border-color:#cdebdc;color:#11734f}
+.btn.danger{background:#fff1f2;border-color:#f4d4d8;color:#bd3445}
+.btn.gps{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.btn.small{padding:7px 10px;font-size:11px}
+.grid{display:grid;gap:17px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.card{background:#fff;border:1px solid #e7ecf3;border-radius:16px;padding:20px;box-shadow:var(--shadow);transition:box-shadow .18s ease}
+.card:hover{box-shadow:0 9px 28px rgba(25,45,76,.065)}
+.stat{display:flex;justify-content:space-between;align-items:center;min-height:112px}
+.stat .label{color:var(--muted);font-size:11px;font-weight:650;letter-spacing:.2px}
+.stat .num{font-size:30px;font-weight:800;margin-top:6px;letter-spacing:-1px;color:#15243b}
+.stat .symbol{width:42px;height:42px;border-radius:13px;background:#eff5ff;color:#326bd0;display:grid;place-items:center;font-size:18px}
+.layout2{grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr)}
+.sectiontitle{font-size:15px;font-weight:800;margin:0 0 15px}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field label{font-size:11px;font-weight:700;color:#53627a;letter-spacing:.1px}
+.field input,.field select,.field textarea{width:100%;padding:10px 12px;border:1px solid #dce4ef;border-radius:9px;background:#fff;color:var(--ink);font-size:13px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#6b9bf3;box-shadow:0 0 0 3px rgba(52,120,246,.1)}
+.field textarea{resize:vertical;min-height:72px}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.formgrid .full{grid-column:1/-1}
+.tablewrap{overflow:auto;border:1px solid #edf0f5;border-radius:11px}
+table{width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}
+th{background:#f8fafd;text-align:left;color:#748198;font-size:10px;text-transform:uppercase;letter-spacing:.8px;padding:12px 13px;border-bottom:1px solid var(--line)}
+td{padding:13px;border-bottom:1px solid #edf0f5;font-size:12px;color:#35445a}
+tbody tr:hover td{background:#fbfcfe}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:last-child td:first-child{border-bottom-left-radius:10px}
+tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
+.person{font-weight:750;color:#1b2b43}
+.muted{color:var(--muted)}
+.ref-note{display:block;font-size:11px;color:#475569;background:#f8fafc;border-left:2px solid #93c5fd;padding:3px 7px;margin-top:4px;border-radius:0 4px 4px 0;white-space:normal}
+.pill{display:inline-flex;align-items:center;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.15px;background:#edf2f8;color:#53647b}
+.pill.green{background:#e8f7f0;color:var(--green)}
+.pill.red{background:#fff0f1;color:var(--red)}
+.pill.amber{background:#fff6e6;color:var(--amber)}
+.timeline{position:relative;padding-left:27px}
+.timeline:before{content:"";position:absolute;left:8px;top:11px;bottom:20px;width:2px;background:linear-gradient(#8db5f8,#dfe7f2)}
+.stop{position:relative;padding:0 0 22px 12px}
+.stop:before{content:"";position:absolute;left:-24px;top:5px;width:12px;height:12px;background:#fff;border:3px solid var(--blue);border-radius:50%;z-index:1;box-shadow:0 0 0 4px #f4f7fc}
+.stop.done:before{border-color:var(--green);background:var(--green)}
+.stophead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.stopname{font-weight:800;font-size:14px;color:#1b2b43}
+.stopaddress{color:#77859a;font-size:12px;margin:3px 0}
+.stopactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.empty{padding:30px 15px;text-align:center;color:var(--muted)}
+.empty b{display:block;color:var(--ink);margin-bottom:5px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:17px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:11px 14px;color:var(--muted);font-size:12px;font-weight:750;border-bottom:2px solid transparent}
+.tabs button.active{color:var(--blue);border-color:var(--blue)}
+.notice{padding:12px 14px;border-radius:11px;background:#f2f7ff;border:1px solid #dce9ff;color:#365b91;font-size:12px;margin-bottom:15px}
+.notice.warn{background:#fff9ed;border-color:#f3e4c7;color:#8c651e}
+.notice.success{background:#effaf4;border-color:#d4ecdf;color:#24744f}
+.modalback{position:fixed;inset:0;background:#0c1729a8;z-index:20;display:grid;place-items:center;padding:15px}
+.modal{background:#fff;width:min(680px,100%);max-height:90vh;overflow:auto;border:1px solid #e7ecf3;border-radius:18px;padding:24px;box-shadow:0 28px 90px rgba(8,20,40,.25)}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.modalhead h2{font-size:19px;margin:0;color:#182840}
+.x{border:0;background:#f0f3f8;color:#53647b;border-radius:8px;width:32px;height:32px}
+#toastRoot{position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 40px)}
+.toast{background:#14243c;color:#fff;padding:13px 17px;border-radius:12px;border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow);font-size:13px}
+.loginwrap{min-height:100vh;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,460px);align-items:center;gap:clamp(30px,8vw,130px);padding:clamp(24px,6vw,90px);background:radial-gradient(circle at 18% 22%,rgba(56,189,248,.16),transparent 28%),radial-gradient(circle at 55% 82%,rgba(37,99,235,.18),transparent 32%),linear-gradient(135deg,#0b172b,#142c4b 62%,#17385b)}
 .loginwrap:before{content:"GESTÃO DE TRANSPORTE  /  OPERAÇÃO INTELIGENTE";position:absolute;left:clamp(24px,6vw,90px);top:clamp(24px,5vw,70px);color:#91a9c8;font-size:10px;font-weight:800;letter-spacing:2.4px}
 .loginwrap:after{content:"Organize escalas.\A Planeje embarques.\A Acompanhe cada parada.";white-space:pre-line;position:absolute;left:clamp(24px,6vw,90px);top:34%;max-width:600px;color:#fff;font-size:clamp(30px,4.5vw,58px);line-height:1.12;font-weight:780;letter-spacing:-2px}
-.loginbox{position:relative;z-index:1;width:100%;border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:32px;background:rgba(255,255,255,.98);box-shadow:0 30px 90px rgba(0,0,0,.25)}.loginbrand{margin-bottom:28px}.loginbrand .brandmark{box-shadow:0 8px 20px rgba(37,99,235,.22)}.loginbrand h1{letter-spacing:1.5px;font-size:21px;color:#14233a}.loginbrand p{font-size:12px}.loginbox .btn{min-height:43px}.loginhint{background:#f5f7fb;border-radius:9px;padding:11px;margin-top:17px;line-height:1.6}
-.calendar{gap:7px}.day{border-radius:9px;min-height:65px;padding:8px}.day b{font-size:14px}.day small{font-size:10px}.footnote{line-height:1.6}
-@media(max-width:950px){.content{padding:23px 20px}.topbar{padding:0 20px}.loginwrap{gap:35px;padding:55px 35px}.loginwrap:after{font-size:38px;max-width:330px}}
-@media(max-width:680px){.loginwrap{display:flex;justify-content:center;padding:25px 16px}.loginwrap:before{top:22px;left:20px;font-size:8px}.loginwrap:after{display:none}.loginbox{max-width:430px;padding:25px 20px}.content{padding:19px 13px}.pagehead h1{font-size:24px}.topbar{padding:0 13px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-height:95px}.stat .num{font-size:25px}.card{padding:15px}.tablewrap{max-width:100%}.stopactions .btn{flex:1;justify-content:center}}
-
-</style></head>
+.loginbox{position:relative;z-index:1;width:100%;background:rgba(255,255,255,.98);border:1px solid rgba(255,255,255,.7);border-radius:20px;padding:32px;box-shadow:0 30px 90px rgba(0,0,0,.25)}
+.loginbrand{text-align:center;margin-bottom:28px}
+.loginbrand .brandmark{margin:0 auto 12px;width:54px;height:54px;box-shadow:0 8px 20px rgba(37,99,235,.22)}
+.loginbrand h1{font-size:21px;margin:0;letter-spacing:1.5px;color:#14233a}
+.loginbrand p{color:var(--muted);margin:4px 0;font-size:12px}
+.loginbox .field{margin-bottom:14px}
+.loginbox .btn{width:100%;justify-content:center;margin-top:8px;min-height:43px}
+.loginhint{font-size:11px;color:var(--muted);text-align:center;margin-top:17px;background:#f5f7fb;border-radius:9px;padding:11px;line-height:1.6}
+.mobiletoggle{display:none}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+.day{border:1px solid var(--line);border-radius:9px;min-height:65px;padding:8px;font-size:11px;background:#fff}
+.day.work{background:#eaf7f0;border-color:#c8ebd9}
+.day.off{background:#f3f5f8}
+.day.ft{background:#fff4df;border-color:#f5dfb3}
+.day b{display:block;font-size:14px}
+.day small{display:block;margin-top:3px;color:#607087;font-size:10px}
+.employee-card{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.footnote{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.6}
+.audit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.audit li{font-size:12px;padding:8px 10px;border-radius:9px;background:#f8fafd;border:1px solid #edf0f5}
+@media(max-width:950px){.sidebar{width:215px}.main{margin-left:215px}.stats{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}.content{padding:23px 20px}.topbar{padding:0 20px}.loginwrap{gap:35px;padding:55px 35px}.loginwrap:after{font-size:38px;max-width:330px}}
+@media(max-width:680px){.sidebar{width:260px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:62px;padding:0 13px}.mobiletoggle{display:inline-flex}.content{padding:19px 13px}.pagehead{flex-direction:column;align-items:flex-start}.pagehead h1{font-size:24px}.stats{gap:9px}.stat{min-height:95px}.stat .num{font-size:25px}.card{padding:15px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.stophead{flex-direction:column}.topright .rolelabel{display:none}.loginwrap{display:flex;justify-content:center;padding:25px 16px}.loginwrap:before{top:22px;left:20px;font-size:8px}.loginwrap:after{display:none}.loginbox{max-width:430px;padding:25px 20px}.tablewrap{max-width:100%}.stopactions .btn{flex:1;justify-content:center}}
+</style>
+</head>
 <body>
-<div id="login" class="loginwrap"><div class="loginbox"><div class="loginbrand"><div class="brandmark">↗</div><h1>ITINERÁRIO</h1><p>Gestão inteligente de embarques</p></div><div class="field"><label>Tipo de acesso</label><select id="loginRole"><option value="adm">Administrador</option><option value="driver">Motorista</option></select></div><div class="field"><label>Usuário</label><input id="loginUser" placeholder="Digite seu usuário" autocomplete="username"></div><div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div><button class="btn primary" onclick="login()">Entrar no sistema</button><div class="loginhint">AMBIENTE DE DEMONSTRAÇÃO · Acesso ADM: <b>admin</b> / <b>admin123</b>. Não utilize dados reais neste modo. Para uso com vários aparelhos, é necessário conectar um banco de dados e autenticação segura.</div></div></div>
-<div id="app" class="shell hidden"><aside class="sidebar" id="sidebar"><div class="brand"><div class="brandmark">↗</div><div><strong>ITINERÁRIO</strong><small>GESTÃO DE EMBARQUES</small></div></div><div class="navlabel">Menu principal</div><nav class="nav" id="navAdm"><button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button><button data-page="employees"><span class="ico">♙</span>Funcionários</button><button data-page="roster"><span class="ico">▦</span>Escalas</button><button data-page="routes"><span class="ico">⌁</span>Itinerários</button><button data-page="drivers"><span class="ico">♧</span>Motoristas</button><button data-page="history"><span class="ico">◷</span>Histórico</button></nav><nav class="nav hidden" id="navDriver"><button class="active" data-page="myroute"><span class="ico">⌁</span>Meu itinerário</button><button data-page="driverhistory"><span class="ico">◷</span>Histórico</button></nav><div class="sidebottom"><div id="sideUser">Acesso</div><div style="margin-top:9px"><button class="btn small" onclick="logout()">↪ Sair</button></div></div></aside>
-<main class="main"><header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="btn mobiletoggle" onclick="toggleSidebar()">☰</button><div class="crumb" id="crumb">Visão geral</div></div><div class="topright"><span class="pill" id="roleBadge">ADMINISTRADOR</span><div class="avatar" id="avatar">A</div></div></header><div class="content" id="view"></div></main></div>
-<div id="modalRoot"></div><div id="toastRoot"></div>
+<div id="login" class="loginwrap">
+  <div class="loginbox">
+    <div class="loginbrand"><div class="brandmark">↗</div><h1>ITINERÁRIO</h1><p>Gestão inteligente de embarques</p></div>
+    <div class="field" id="roleField"><label>Tipo de acesso</label><select id="loginRole" onchange="renderLoginMode()"><option value="adm">Administrador</option><option value="driver">Motorista</option></select></div>
+    <div id="loginFields"></div>
+    <button class="btn primary" id="loginBtn" onclick="login()">Entrar no sistema</button>
+    <div class="loginhint" id="loginHint">AMBIENTE DE DEMONSTRAÇÃO · Não utilize senhas pessoais reais neste modo.</div>
+  </div>
+</div>
+
+<div id="app" class="shell hidden">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="brandmark">↗</div><div><strong>ITINERÁRIO</strong><small>GESTÃO DE EMBARQUES</small></div></div>
+    <div class="navlabel">Menu principal</div>
+    <nav class="nav" id="navAdm">
+      <button class="active" data-page="dashboard"><span class="ico">▦</span>Visão geral</button>
+      <button data-page="employees"><span class="ico">♙</span>Funcionários</button>
+      <button data-page="roster"><span class="ico">▦</span>Escalas</button>
+      <button data-page="routes"><span class="ico">⌁</span>Itinerários</button>
+      <button data-page="drivers"><span class="ico">♧</span>Motoristas</button>
+      <button data-page="history"><span class="ico">◷</span>Histórico</button>
+      <button data-page="account"><span class="ico">⚙</span>Minha conta</button>
+    </nav>
+    <nav class="nav hidden" id="navDriver">
+      <button class="active" data-page="myroute"><span class="ico">⌁</span>Meu itinerário</button>
+      <button data-page="driverhistory"><span class="ico">◷</span>Histórico</button>
+    </nav>
+    <div class="sidebottom">
+      <div id="sideUser">Acesso</div>
+      <div style="margin-top:9px"><button class="btn small" onclick="logout()">↪ Sair</button></div>
+    </div>
+  </aside>
+  <main class="main">
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px">
+        <button class="btn mobiletoggle" onclick="toggleSidebar()">☰</button>
+        <div class="crumb" id="crumb">Visão geral</div>
+      </div>
+      <div class="topright"><span class="pill" id="roleBadge">ADMINISTRADOR</span><div class="avatar" id="avatar">A</div></div>
+    </header>
+    <div class="content" id="view"></div>
+  </main>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toastRoot"></div>
+<input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)">
+
 <script>
-const DBKEY='itinerario_demo_v1';let state=load(),session=null,currentPage='dashboard',routeTab='all';
-function load(){try{return JSON.parse(localStorage.getItem(DBKEY))||{employees:[],drivers:[],routes:[],events:[]}}catch(e){return{employees:[],drivers:[],routes:[],events:[]}}}function save(){localStorage.setItem(DBKEY,JSON.stringify(state))}function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}function today(){return new Date().toISOString().slice(0,10)}function dateBR(s){return s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—'}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function toast(s){let r=document.getElementById('toastRoot');r.innerHTML='<div class="toast">'+esc(s)+'</div>';setTimeout(()=>r.innerHTML='',2800)}
-function login(){let role=document.getElementById('loginRole').value,u=document.getElementById('loginUser').value.trim(),p=document.getElementById('loginPass').value;if(!u||!p){toast('Informe usuário e senha.');return}if(role==='adm'&&(u!=='admin'||p!=='admin123')){toast('Demonstração: ADM = admin / admin123');return}let d=state.drivers.find(x=>x.user.toLowerCase()===u.toLowerCase()&&x.password===p);if(role==='driver'&&!d){toast('Usuário de motorista não encontrado ou senha incorreta.');return}session={role,user:role==='adm'?'Administrador':d.name,driverId:d?.id||null};document.getElementById('login').classList.add('hidden');document.getElementById('app').classList.remove('hidden');document.getElementById('navAdm').classList.toggle('hidden',role!=='adm');document.getElementById('navDriver').classList.toggle('hidden',role!=='driver');document.getElementById('roleBadge').textContent=role==='adm'?'ADMINISTRADOR':'MOTORISTA';document.getElementById('avatar').textContent=session.user.charAt(0).toUpperCase();document.getElementById('sideUser').textContent=session.user;go(role==='adm'?'dashboard':'myroute')}
-function logout(){session=null;document.getElementById('app').classList.add('hidden');document.getElementById('login').classList.remove('hidden');document.getElementById('loginPass').value=''}function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
-document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);document.getElementById('sidebar').classList.remove('open')}));function go(p){if(!session)return;currentPage=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let labels={dashboard:'Visão geral',employees:'Funcionários',roster:'Escalas',routes:'Itinerários',drivers:'Motoristas',history:'Histórico',myroute:'Meu itinerário',driverhistory:'Histórico'};document.getElementById('crumb').textContent=labels[p]||'Itinerário';render()}
-function isWorking(emp,day){let override=emp.overrides?.[day];if(override==='work'||override==='ft')return true;if(override==='off')return false;let a=new Date(emp.start+'T12:00:00'),b=new Date(day+'T12:00:00'),diff=Math.floor((b-a)/86400000);if(diff<0)return false;if(emp.shift==='5x2')return diff%7<5;return diff%2===0}
+const DBKEY='itinerario_demo_v1';
+let state=load(),session=null,currentPage='dashboard',routeTab='all';
+
+function load(){
+  try{
+    const raw=JSON.parse(localStorage.getItem(DBKEY))||{};
+    return {
+      admin:raw.admin||null,
+      employees:Array.isArray(raw.employees)?raw.employees:[],
+      drivers:Array.isArray(raw.drivers)?raw.drivers:[],
+      routes:Array.isArray(raw.routes)?raw.routes:[],
+      events:Array.isArray(raw.events)?raw.events:[]
+    };
+  }catch(e){
+    return {admin:null,employees:[],drivers:[],routes:[],events:[]};
+  }
+}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(state))}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function today(){
+  const now=new Date();
+  const y=now.getFullYear(),m=String(now.getMonth()+1).padStart(2,'0'),d=String(now.getDate()).padStart(2,'0');
+  return `${y}-${m}-${d}`;
+}
+function dateBR(s){return s?new Date(s+'T12:00:00').toLocaleDateString('pt-BR'):'—'}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){
+  const r=document.getElementById('toastRoot');
+  const el=document.createElement('div');
+  el.className='toast';
+  el.textContent=String(msg||'');
+  r.appendChild(el);
+  setTimeout(()=>el.remove(),2800);
+}
+
+function mapsStopUrl(address){
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address||'')}`;
+}
+function wazeStopUrl(address){
+  return `https://waze.com/ul?q=${encodeURIComponent(address||'')}&navigate=yes`;
+}
+function mapsFullRouteUrl(route){
+  const addrs=route.stops
+    .map(s=>state.employees.find(x=>x.id===s.employeeId)?.address)
+    .filter(a=>a&&a.trim());
+  if(!addrs.length)return '';
+  if(addrs.length===1)return mapsStopUrl(addrs[0]);
+  const dest=encodeURIComponent(addrs[addrs.length-1]);
+  const waypoints=addrs.slice(0,-1).map(encodeURIComponent).join('|');
+  return `https://www.google.com/maps/dir/?api=1&destination=${dest}&waypoints=${waypoints}&travelmode=driving`;
+}
+
+function getDriverHashId(){
+  const m=location.hash.match(/^#\/?motorista\/([a-z0-9_-]+)$/i);
+  return m?m[1]:null;
+}
+function driverPageUrl(driverId){
+  return `${location.origin}${location.pathname}#motorista/${driverId}`;
+}
+function copyDriverLink(driverId){
+  const url=driverPageUrl(driverId);
+  if(navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(url).then(()=>toast('Link exclusivo do motorista copiado!')).catch(()=>prompt('Copie o link exclusivo deste motorista:',url));
+  }else{
+    prompt('Copie o link exclusivo deste motorista:',url);
+  }
+}
+
+function renderLoginMode(){
+  const lockedId=getDriverHashId();
+  const roleSelect=document.getElementById('loginRole');
+  const roleField=document.getElementById('roleField');
+  const box=document.getElementById('loginFields');
+  const btn=document.getElementById('loginBtn');
+  const hint=document.getElementById('loginHint');
+
+  if(lockedId){
+    roleSelect.value='driver';
+    roleField.classList.add('hidden');
+    const drv=state.drivers.find(x=>x.id===lockedId);
+    box.innerHTML=`
+      <div class="notice ${drv?'':'warn'}">${drv?`Acesso exclusivo: <b>${esc(drv.name)}</b>`:'Motorista não encontrado neste navegador.'}</div>
+      <div class="field"><label>Usuário</label><input id="loginUser" value="${drv?esc(drv.user):''}" placeholder="Digite seu usuário" autocomplete="username"></div>
+      <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>
+    `;
+    btn.textContent='Entrar na minha área';
+    hint.innerHTML='Link exclusivo de motorista. <a href="#" onclick="location.hash=\'\';renderLoginMode();return false">Voltar ao acesso geral</a>';
+    return;
+  }
+
+  roleField.classList.remove('hidden');
+  const role=roleSelect.value;
+
+  if(role==='adm' && !state.admin){
+    box.innerHTML=`
+      <div class="field"><label>Seu nome</label><input id="admName" placeholder="Ex.: João Silva" autocomplete="name"></div>
+      <div class="field"><label>Seu e-mail de Administrador *</label><input id="admEmail" type="email" placeholder="seuemail@dominio.com" autocomplete="email"></div>
+    `;
+    btn.textContent='Cadastrar ADM e entrar';
+    hint.textContent='Primeiro acesso: cadastre seu e-mail de administrador. Você poderá definir sua senha dentro da página ADM.';
+    return;
+  }
+
+  if(role==='adm'){
+    const needPass=Boolean(state.admin.password);
+    box.innerHTML=`
+      <div class="field"><label>E-mail do Administrador</label><input id="loginUser" type="email" value="${esc(state.admin.email)}" placeholder="seuemail@dominio.com" autocomplete="username"></div>
+      ${needPass?`<div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>`:`<div class="notice warn">Nenhuma senha foi cadastrada ainda. Entre com seu e-mail e defina a senha em <b>Minha conta</b>.</div>`}
+    `;
+    btn.textContent='Entrar como Administrador';
+    hint.textContent='AMBIENTE DE DEMONSTRAÇÃO · Não utilize senhas pessoais reais neste modo.';
+    return;
+  }
+
+  box.innerHTML=`
+    <div class="field"><label>Usuário</label><input id="loginUser" placeholder="Digite seu usuário" autocomplete="username"></div>
+    <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>
+  `;
+  btn.textContent='Entrar como Motorista';
+  hint.textContent='Use o usuário e a senha cadastrados pelo administrador na aba Motoristas.';
+}
+
+function login(){
+  const lockedId=getDriverHashId();
+  const role=lockedId?'driver':document.getElementById('loginRole').value;
+
+  if(role==='adm'){
+    if(!state.admin){
+      const name=(document.getElementById('admName')?.value||'').trim()||'Administrador';
+      const email=(document.getElementById('admEmail')?.value||'').trim().toLowerCase();
+      if(!email||!email.includes('@')){toast('Informe um e-mail válido.');return}
+      state.admin={name,email,password:'',createdAt:new Date().toISOString()};
+      save();
+      openSession({role:'adm',user:name,email,driverId:null});
+      toast('ADM cadastrado! Defina sua senha em Minha conta.');
+      go('account');
+      return;
+    }
+
+    const email=(document.getElementById('loginUser')?.value||'').trim().toLowerCase();
+    const pass=document.getElementById('loginPass')?.value||'';
+    if(email!==state.admin.email){toast('E-mail de administrador não confere.');return}
+    if(state.admin.password && pass!==state.admin.password){toast('Senha incorreta.');return}
+    openSession({role:'adm',user:state.admin.name||'Administrador',email:state.admin.email,driverId:null});
+    if(!state.admin.password){
+      toast('Lembre-se de cadastrar sua senha em Minha conta.');
+      go('account');
+    }else{
+      go('dashboard');
+    }
+    return;
+  }
+
+  const u=(document.getElementById('loginUser')?.value||'').trim();
+  const p=document.getElementById('loginPass')?.value||'';
+  if(!u||!p){toast('Informe usuário e senha.');return}
+  const d=state.drivers.find(x=>String(x.user||'').toLowerCase()===u.toLowerCase()&&x.password===p);
+  if(!d){toast('Usuário de motorista não encontrado ou senha incorreta.');return}
+  if(lockedId && d.id!==lockedId){toast('Este link exclusivo pertence a outro motorista.');return}
+  openSession({role:'driver',user:d.name,driverId:d.id});
+  go('myroute');
+}
+
+function openSession(s){
+  session=s;
+  document.getElementById('login').classList.add('hidden');
+  document.getElementById('app').classList.remove('hidden');
+  document.getElementById('navAdm').classList.toggle('hidden',s.role!=='adm');
+  document.getElementById('navDriver').classList.toggle('hidden',s.role!=='driver');
+  document.getElementById('roleBadge').textContent=s.role==='adm'?'ADMINISTRADOR':'MOTORISTA';
+  document.getElementById('avatar').textContent=s.user.charAt(0).toUpperCase();
+  document.getElementById('sideUser').textContent=s.user;
+}
+
+function logout(){
+  session=null;
+  document.getElementById('app').classList.add('hidden');
+  document.getElementById('login').classList.remove('hidden');
+  renderLoginMode();
+}
+function toggleSidebar(){document.getElementById('sidebar').classList.toggle('open')}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{go(b.dataset.page);document.getElementById('sidebar').classList.remove('open')}));
+window.addEventListener('hashchange',()=>{if(!session)renderLoginMode()});
+
+function go(p){
+  if(!session)return;
+  currentPage=p;
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));
+  const labels={dashboard:'Visão geral',employees:'Funcionários',roster:'Escalas',routes:'Itinerários',drivers:'Motoristas',history:'Histórico',account:'Minha conta',myroute:'Meu itinerário',driverhistory:'Histórico'};
+  document.getElementById('crumb').textContent=labels[p]||'Itinerário';
+  render();
+}
+
+function isWorking(emp,day){
+  const override=emp.overrides?.[day];
+  if(override==='work'||override==='ft')return true;
+  if(override==='off')return false;
+  const a=new Date(emp.start+'T12:00:00'),b=new Date(day+'T12:00:00');
+  const diff=Math.floor((b-a)/86400000);
+  if(diff<0)return false;
+  if(emp.shift==='5x2')return diff%7<5;
+  return diff%2===0;
+}
 function statusLabel(s){return ({pending:'Pendente',received:'Recebido',done:'Concluído',absent:'Não estava no ponto',cancelled:'Cancelado'})[s]||s}
-function render(){let v=document.getElementById('view');if(!v)return;let pages={dashboard:dashboardPage,employees:employeesPage,roster:rosterPage,routes:routesPage,drivers:driversPage,history:historyPage,myroute:myroutePage,driverhistory:driverHistoryPage};v.innerHTML=(pages[currentPage]||dashboardPage)()}
-function head(k,t,s,action=''){return `<div class="pagehead"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p class="sub">${s}</p></div>${action}</div>`}function stat(label,n,ico){return `<div class="card stat"><div><div class="label">${label}</div><div class="num">${n}</div></div><div class="symbol">${ico}</div></div>`}
-function dashboardPage(){let active=state.employees.filter(e=>e.active!==false).length,todayRoutes=state.routes.filter(r=>r.date===today()),done=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='done').length,0),pending=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='pending').length,0);return head('PAINEL DE CONTROLE','Bom dia, administrador','Acompanhe a operação de transporte e os embarques de hoje.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)+`<div class="grid stats">${stat('Funcionários ativos',active,'♙')}${stat('Itinerários de hoje',todayRoutes.length,'⌁')}${stat('Embarques confirmados',done,'✓')}${stat('Aguardando embarque',pending,'◷')}</div><div class="grid layout2"><section class="card"><h3 class="sectiontitle">Itinerários recentes</h3>${recentRoutes(5)}</section><section class="card"><h3 class="sectiontitle">Acesso rápido</h3><div class="grid" style="grid-template-columns:1fr 1fr">${quick('♙','Cadastrar funcionário',"go('employees')")}${quick('▦','Ver escalas',"go('roster')")}${quick('⌁','Novo itinerário','openRoute()')}${quick('♧','Motoristas',"go('drivers')")}</div><div class="notice" style="margin-top:16px">As alterações feitas nesta demonstração ficam salvas neste navegador.</div></section></div>`}
-function quick(i,t,fn){return `<button class="btn" style="height:73px;white-space:normal;justify-content:flex-start" onclick="${fn}"><span style="font-size:19px;color:var(--blue)">${i}</span>${t}</button>`}function recentRoutes(n){let a=[...state.routes].sort((x,y)=>(y.created||'').localeCompare(x.created||'')).slice(0,n);if(!a.length)return '<div class="empty"><b>Nenhum itinerário criado</b>Crie o primeiro itinerário para começar.</div>';return `<div class="tablewrap"><table><thead><tr><th>Data / Horário</th><th>Motorista</th><th>Paradas</th><th>Status</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${dateBR(r.date)}</b><br><span class="muted">${esc(r.time)}</span></td><td>${esc(driverName(r.driverId))}</td><td>${r.stops.length}</td><td><span class="pill ${r.received?'green':'amber'}">${r.received?'Recebido':'Aguardando'}</span></td></tr>`).join('')}</tbody></table></div>`}
-function employeesPage(){return head('CADASTRO','Funcionários','Cadastre e gerencie os dados e horários de embarque.',`<button class="btn primary" onclick="openEmployee()">＋ Novo funcionário</button>`)+`<div class="card"><div class="toolbar"><input id="empSearch" placeholder="Pesquisar por nome ou endereço..." oninput="filterEmployees()" style="max-width:330px;padding:10px;border:1px solid var(--line);border-radius:8px"><span class="muted">${state.employees.length} cadastro(s)</span></div><div id="employeeTable">${employeeRows(state.employees)}</div></div>`}function employeeRows(a){if(!a.length)return '<div class="empty"><b>Nenhum funcionário cadastrado</b>Use “Novo funcionário” para adicionar.</div>';return `<div class="tablewrap"><table><thead><tr><th>Funcionário</th><th>Endereço</th><th>Telefone</th><th>Embarque</th><th>Escala</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map(e=>`<tr><td class="person">${esc(e.name)}</td><td>${esc(e.address)}</td><td>${esc(e.phone)}</td><td>${esc(e.time)}</td><td>${e.shift}</td><td><span class="pill ${e.active===false?'red':'green'}">${e.active===false?'Inativo':'Ativo'}</span></td><td><div class="actions"><button class="btn small" onclick="openEmployee('${e.id}')">Editar</button><button class="btn small" onclick="toggleEmployee('${e.id}')">${e.active===false?'Ativar':'Inativar'}</button></div></td></tr>`).join('')}</tbody></table></div>`}function filterEmployees(){let q=document.getElementById('empSearch').value.toLowerCase();document.getElementById('employeeTable').innerHTML=employeeRows(state.employees.filter(e=>(e.name+' '+e.address).toLowerCase().includes(q)))}
-function openEmployee(id=''){let e=state.employees.find(x=>x.id===id)||{name:'',address:'',phone:'',time:'06:00',shift:'5x2',start:today(),active:true};modal(`<h2>${id?'Editar funcionário':'Novo funcionário'}</h2>`,`<form id="empForm" class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required value="${esc(e.name)}"></div><div class="field full"><label>Endereço de embarque *</label><input name="address" required value="${esc(e.address)}" placeholder="Rua, número, bairro e referência"></div><div class="field"><label>Telefone / WhatsApp *</label><input name="phone" required value="${esc(e.phone)}" placeholder="5511999999999"></div><div class="field"><label>Horário de embarque *</label><input name="time" required type="time" value="${esc(e.time)}"></div><div class="field"><label>Escala</label><select name="shift"><option ${e.shift==='5x2'?'selected':''}>5x2</option><option ${e.shift==='12x36'?'selected':''}>12x36</option></select></div><div class="field"><label>Primeiro dia trabalhado *</label><input name="start" type="date" required value="${esc(e.start)}"></div><div class="full notice">A escala é projetada a partir do primeiro dia trabalhado. Você poderá ajustar folgas, FT e trocas manualmente na aba Escalas.</div><div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Salvar funcionário</button></div></form>`);document.getElementById('empForm').onsubmit=ev=>{ev.preventDefault();let d=Object.fromEntries(new FormData(ev.target));if(id)Object.assign(e,d);else state.employees.push({...d,id:uid(),active:true,overrides:{}});save();closeModal();render();toast('Cadastro salvo com sucesso.')};}
-function toggleEmployee(id){let e=state.employees.find(x=>x.id===id);e.active=e.active===false;save();render();toast('Status atualizado.')}
-function rosterPage(){let month=today().slice(0,7);return head('PLANEJAMENTO','Escalas de trabalho','Consulte a escala projetada e registre FT, folgas e alterações manuais.')+`<div class="card"><div class="toolbar"><div class="field"><label>Mês de referência</label><input id="rosterMonth" type="month" value="${month}" onchange="renderRoster()"></div><div class="field" style="min-width:220px"><label>Funcionário</label><select id="rosterEmp" onchange="renderRoster()"><option value="all">Todos os funcionários</option>${state.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select></div></div><div id="rosterContent">${rosterCalendar(month,'all')}</div><div class="footnote">Verde: trabalho · Cinza: folga · Amarelo: FT (folga trabalhada) ou alteração especial.</div></div>`}function renderRoster(){let m=document.getElementById('rosterMonth').value,e=document.getElementById('rosterEmp').value;document.getElementById('rosterContent').innerHTML=rosterCalendar(m,e)}function rosterCalendar(month,eid){if(!month)return '';let [y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate(),first=new Date(y,m-1,1).getDay(),emps=state.employees.filter(e=>eid==='all'||e.id===eid);if(!emps.length)return '<div class="empty">Cadastre funcionários para visualizar as escalas.</div>';return emps.map(e=>`<div style="margin:18px 0"><div class="employee-card"><div><b>${esc(e.name)}</b><div class="muted">Escala ${e.shift} · Início ${dateBR(e.start)}</div></div><button class="btn small" onclick="openOverride('${e.id}','${month}')">＋ Ajustar dia</button></div><div class="calendar" style="margin-top:10px"><div class="muted">Dom</div><div class="muted">Seg</div><div class="muted">Ter</div><div class="muted">Qua</div><div class="muted">Qui</div><div class="muted">Sex</div><div class="muted">Sáb</div>${Array(first).fill('<div></div>').join('')}${Array.from({length:days},(_,i)=>{let d=String(i+1).padStart(2,'0'),date=`${month}-${d}`,o=e.overrides?.[date],work=isWorking({...e,overrides:Object.fromEntries(Object.entries(e.overrides||{}).filter(([k])=>k!==date))},date),cls=o==='ft'?'ft':o==='work'?'ft':o==='off'?'off':work?'work':'off',label=o==='ft'?'FT':o==='work'?'Extra':o==='off'?'Folga':work?'Trabalho':'Folga';return `<button class="day ${cls}" onclick="quickOverride('${e.id}','${date}')"><b>${i+1}</b><small>${label}</small></button>`}).join('')}</div></div>`).join('')}
-function quickOverride(id,date){let e=state.employees.find(x=>x.id===id),cur=e.overrides?.[date]||'auto';let next=cur==='auto'?'ft':cur==='ft'?'off':cur==='off'?'work':'auto';e.overrides=e.overrides||{};if(next==='auto')delete e.overrides[date];else e.overrides[date]=next;save();renderRoster();toast('Dia atualizado: '+({auto:'Escala original',ft:'FT',off:'Folga',work:'Trabalho extra'}[next]))}function openOverride(id,month){let e=state.employees.find(x=>x.id===id);modal('Ajustar escala',`<div class="formgrid"><div class="field full"><label>Funcionário</label><input disabled value="${esc(e.name)}"></div><div class="field"><label>Data</label><input id="ovDate" type="date" value="${month}-${String(new Date().getDate()).padStart(2,'0')}"></div><div class="field"><label>Situação</label><select id="ovStatus"><option value="ft">FT — Folga trabalhada</option><option value="work">Trabalho extra</option><option value="off">Folga excepcional</option><option value="auto">Voltar à escala original</option></select></div><div class="full" style="display:flex;justify-content:flex-end"><button class="btn primary" onclick="saveOverride('${id}')">Salvar alteração</button></div></div>`)}function saveOverride(id){let e=state.employees.find(x=>x.id===id),d=document.getElementById('ovDate').value,s=document.getElementById('ovStatus').value;e.overrides=e.overrides||{};if(s==='auto')delete e.overrides[d];else e.overrides[d]=s;save();closeModal();render();toast('Escala atualizada.')}
-function driversPage(){return head('EQUIPE','Motoristas','Cadastre usuários individuais para receber itinerários.',`<button class="btn primary" onclick="openDriver()">＋ Novo motorista</button>`)+`<div class="card">${state.drivers.length?`<div class="tablewrap"><table><thead><tr><th>Motorista</th><th>Usuário</th><th>Telefone</th><th>Acesso</th><th>Ações</th></tr></thead><tbody>${state.drivers.map(d=>`<tr><td class="person">${esc(d.name)}</td><td>${esc(d.user)}</td><td>${esc(d.phone||'—')}</td><td><span class="pill green">Ativo</span></td><td><button class="btn small" onclick="openDriver('${d.id}')">Editar</button> <button class="btn small danger" onclick="deleteDriver('${d.id}')">Excluir</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum motorista cadastrado</b>Cadastre motoristas para atribuir itinerários.</div>'}</div>`}function openDriver(id=''){let d=state.drivers.find(x=>x.id===id)||{name:'',user:'',password:'',phone:''};modal(id?'Editar motorista':'Novo motorista',`<form id="driverForm" class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required value="${esc(d.name)}"></div><div class="field"><label>Usuário de acesso *</label><input name="user" required value="${esc(d.user)}"></div><div class="field"><label>Senha *</label><input name="password" required value="${esc(d.password)}"></div><div class="field full"><label>Telefone / WhatsApp</label><input name="phone" value="${esc(d.phone||'')}" placeholder="5511999999999"></div><div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Salvar motorista</button></div></form>`);document.getElementById('driverForm').onsubmit=ev=>{ev.preventDefault();let v=Object.fromEntries(new FormData(ev.target));if(state.drivers.some(x=>x.user.toLowerCase()===v.user.toLowerCase()&&x.id!==id)){toast('Este usuário já está cadastrado.');return}if(id)Object.assign(d,v);else state.drivers.push({...v,id:uid()});save();closeModal();render();toast('Motorista salvo.')};}function deleteDriver(id){if(!confirm('Excluir este motorista?'))return;state.drivers=state.drivers.filter(d=>d.id!==id);save();render()}
+function render(){
+  const v=document.getElementById('view');
+  if(!v)return;
+  const pages={dashboard:dashboardPage,employees:employeesPage,roster:rosterPage,routes:routesPage,drivers:driversPage,history:historyPage,account:accountPage,myroute:myroutePage,driverhistory:driverHistoryPage};
+  v.innerHTML=(pages[currentPage]||dashboardPage)();
+}
+function head(k,t,s,action=''){return `<div class="pagehead"><div><div class="eyebrow">${k}</div><h1>${t}</h1><p class="sub">${s}</p></div>${action}</div>`}
+function stat(label,n,ico){return `<div class="card stat"><div><div class="label">${label}</div><div class="num">${n}</div></div><div class="symbol">${ico}</div></div>`}
+
+function dashboardPage(){
+  const active=state.employees.filter(e=>e.active!==false).length;
+  const todayRoutes=state.routes.filter(r=>r.date===today());
+  const done=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='done').length,0);
+  const pending=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='pending').length,0);
+  return head('PAINEL DE CONTROLE','Bom dia, '+esc(session.user),'Acompanhe a operação de transporte e os embarques de hoje.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)
+    +`<div class="grid stats">${stat('Funcionários ativos',active,'♙')}${stat('Itinerários de hoje',todayRoutes.length,'⌁')}${stat('Embarques confirmados',done,'✓')}${stat('Aguardando embarque',pending,'◷')}</div>`
+    +`<div class="grid layout2"><section class="card"><h3 class="sectiontitle">Itinerários recentes</h3>${recentRoutes(5)}</section><section class="card"><h3 class="sectiontitle">Acesso rápido</h3><div class="grid" style="grid-template-columns:1fr 1fr">${quick('♙','Cadastrar funcionário',"go('employees')")}${quick('▦','Ver escalas',"go('roster')")}${quick('⌁','Novo itinerário','openRoute()')}${quick('♧','Motoristas',"go('drivers')")}</div><div class="notice" style="margin-top:16px">As alterações feitas nesta demonstração ficam salvas neste navegador.</div></section></div>`;
+}
+function quick(i,t,fn){return `<button class="btn" style="height:73px;white-space:normal;justify-content:flex-start" onclick="${fn}"><span style="font-size:19px;color:var(--blue)">${i}</span>${t}</button>`}
+function recentRoutes(n){
+  const a=[...state.routes].sort((x,y)=>(y.created||'').localeCompare(x.created||'')).slice(0,n);
+  if(!a.length)return '<div class="empty"><b>Nenhum itinerário criado</b>Crie o primeiro itinerário para começar.</div>';
+  return `<div class="tablewrap"><table><thead><tr><th>Data / Horário</th><th>Motorista</th><th>Paradas</th><th>Status</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${dateBR(r.date)}</b><br><span class="muted">${esc(r.time)}</span></td><td>${esc(driverName(r.driverId))}</td><td>${r.stops.length}</td><td><span class="pill ${r.received?'green':'amber'}">${r.received?'Recebido':'Aguardando'}</span></td></tr>`).join('')}</tbody></table></div>`;
+}
+
+function employeesPage(){
+  return head('CADASTRO','Funcionários','Cadastre e gerencie os dados, endereços, referências e horários de embarque.',`<button class="btn primary" onclick="openEmployee()">＋ Novo funcionário</button>`)
+    +`<div class="card"><div class="toolbar"><input id="empSearch" placeholder="Pesquisar por nome, endereço ou referência..." oninput="filterEmployees()" style="max-width:360px;padding:10px;border:1px solid var(--line);border-radius:8px"><span class="muted">${state.employees.length} cadastro(s)</span></div><div id="employeeTable">${employeeRows(state.employees)}</div></div>`;
+}
+function employeeRows(a){
+  if(!a.length)return '<div class="empty"><b>Nenhum funcionário cadastrado</b>Use “Novo funcionário” para adicionar.</div>';
+  return `<div class="tablewrap"><table><thead><tr><th>Funcionário</th><th>Endereço e referência</th><th>Telefone</th><th>Embarque</th><th>Escala</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map(e=>`<tr><td class="person">${esc(e.name)}</td><td>${esc(e.address)}${e.reference?`<span class="ref-note">Obs.: ${esc(e.reference)}</span>`:''}</td><td>${esc(e.phone)}</td><td>${esc(e.time)}</td><td>${e.shift}</td><td><span class="pill ${e.active===false?'red':'green'}">${e.active===false?'Inativo':'Ativo'}</span></td><td><div class="actions"><button class="btn small" onclick="openEmployee('${e.id}')">Editar</button><button class="btn small" onclick="toggleEmployee('${e.id}')">${e.active===false?'Ativar':'Inativar'}</button></div></td></tr>`).join('')}</tbody></table></div>`;
+}
+function filterEmployees(){const q=document.getElementById('empSearch').value.toLowerCase();document.getElementById('employeeTable').innerHTML=employeeRows(state.employees.filter(e=>(e.name+' '+e.address+' '+(e.reference||'')).toLowerCase().includes(q)))}
+function openEmployee(id=''){
+  const e=state.employees.find(x=>x.id===id)||{name:'',address:'',reference:'',phone:'',time:'06:00',shift:'5x2',start:today(),active:true};
+  modal(id?'Editar funcionário':'Novo funcionário',`<form id="empForm" class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required value="${esc(e.name)}"></div><div class="field full"><label>Endereço de embarque *</label><input name="address" required value="${esc(e.address)}" placeholder="Rua, número e bairro"></div><div class="field full"><label>Observação / Ponto de referência (opcional)</label><textarea name="reference" placeholder="Ex.: Próximo à padaria central, portão azul em frente ao ponto de ônibus...">${esc(e.reference||'')}</textarea></div><div class="field"><label>Telefone / WhatsApp *</label><input name="phone" required value="${esc(e.phone)}" placeholder="5511999999999"></div><div class="field"><label>Horário de embarque *</label><input name="time" required type="time" value="${esc(e.time)}"></div><div class="field"><label>Escala</label><select name="shift"><option ${e.shift==='5x2'?'selected':''}>5x2</option><option ${e.shift==='12x36'?'selected':''}>12x36</option></select></div><div class="field"><label>Primeiro dia trabalhado *</label><input name="start" type="date" required value="${esc(e.start)}"></div><div class="full notice">Use o campo de observação para ajudar o motorista em caso de dúvidas sobre onde fica o ponto de embarque.</div><div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Salvar funcionário</button></div></form>`);
+  document.getElementById('empForm').onsubmit=ev=>{
+    ev.preventDefault();
+    const d=Object.fromEntries(new FormData(ev.target));
+    if(id){const target=state.employees.find(x=>x.id===id);Object.assign(target,d);}
+    else state.employees.push({...d,id:uid(),active:true,overrides:{}});
+    save();closeModal();render();toast('Cadastro salvo com sucesso.');
+  };
+}
+function toggleEmployee(id){const e=state.employees.find(x=>x.id===id);if(!e)return;e.active=e.active===false;save();render();toast('Status atualizado.')}
+
+function rosterPage(){
+  const month=today().slice(0,7);
+  return head('PLANEJAMENTO','Escalas de trabalho','Consulte a escala projetada e registre FT, folgas e alterações manuais.')
+    +`<div class="card"><div class="toolbar"><div class="field"><label>Mês de referência</label><input id="rosterMonth" type="month" value="${month}" onchange="renderRoster()"></div><div class="field" style="min-width:220px"><label>Funcionário</label><select id="rosterEmp" onchange="renderRoster()"><option value="all">Todos os funcionários</option>${state.employees.map(e=>`<option value="${e.id}">${esc(e.name)}</option>`).join('')}</select></div></div><div id="rosterContent">${rosterCalendar(month,'all')}</div><div class="footnote">Verde: trabalho · Cinza: folga · Amarelo: FT (folga trabalhada) ou alteração especial.</div></div>`;
+}
+function renderRoster(){const m=document.getElementById('rosterMonth').value,e=document.getElementById('rosterEmp').value;document.getElementById('rosterContent').innerHTML=rosterCalendar(m,e)}
+function rosterCalendar(month,eid){
+  if(!month)return '';
+  const [y,m]=month.split('-').map(Number),days=new Date(y,m,0).getDate(),first=new Date(y,m-1,1).getDay();
+  const emps=state.employees.filter(e=>eid==='all'||e.id===eid);
+  if(!emps.length)return '<div class="empty">Cadastre funcionários para visualizar as escalas.</div>';
+  return emps.map(e=>`<div style="margin:18px 0"><div class="employee-card"><div><b>${esc(e.name)}</b><div class="muted">Escala ${e.shift} · Início ${dateBR(e.start)}</div></div><button class="btn small" onclick="openOverride('${e.id}','${month}')">＋ Ajustar dia</button></div><div class="calendar" style="margin-top:10px"><div class="muted">Dom</div><div class="muted">Seg</div><div class="muted">Ter</div><div class="muted">Qua</div><div class="muted">Qui</div><div class="muted">Sex</div><div class="muted">Sáb</div>${Array(first).fill('<div></div>').join('')}${Array.from({length:days},(_,i)=>{const d=String(i+1).padStart(2,'0'),date=`${month}-${d}`,o=e.overrides?.[date],work=isWorking({...e,overrides:Object.fromEntries(Object.entries(e.overrides||{}).filter(([k])=>k!==date))},date),cls=o==='ft'?'ft':o==='work'?'ft':o==='off'?'off':work?'work':'off',label=o==='ft'?'FT':o==='work'?'Extra':o==='off'?'Folga':work?'Trabalho':'Folga';return `<button class="day ${cls}" onclick="quickOverride('${e.id}','${date}')"><b>${i+1}</b><small>${label}</small></button>`}).join('')}</div></div>`).join('');
+}
+function quickOverride(id,date){
+  const e=state.employees.find(x=>x.id===id);if(!e)return;
+  const cur=e.overrides?.[date]||'auto';
+  const next=cur==='auto'?'ft':cur==='ft'?'off':cur==='off'?'work':'auto';
+  e.overrides=e.overrides||{};
+  if(next==='auto')delete e.overrides[date];else e.overrides[date]=next;
+  save();renderRoster();toast('Dia atualizado: '+({auto:'Escala original',ft:'FT',off:'Folga',work:'Trabalho extra'}[next]));
+}
+function openOverride(id,month){
+  const e=state.employees.find(x=>x.id===id);if(!e)return;
+  const [y,m]=month.split('-').map(Number);
+  const maxDay=new Date(y,m,0).getDate();
+  const day=String(Math.min(new Date().getDate(),maxDay)).padStart(2,'0');
+  modal('Ajustar escala',`<div class="formgrid"><div class="field full"><label>Funcionário</label><input disabled value="${esc(e.name)}"></div><div class="field"><label>Data</label><input id="ovDate" type="date" value="${month}-${day}"></div><div class="field"><label>Situação</label><select id="ovStatus"><option value="ft">FT — Folga trabalhada</option><option value="work">Trabalho extra</option><option value="off">Folga excepcional</option><option value="auto">Voltar à escala original</option></select></div><div class="full" style="display:flex;justify-content:flex-end"><button class="btn primary" onclick="saveOverride('${id}')">Salvar alteração</button></div></div>`);
+}
+function saveOverride(id){
+  const e=state.employees.find(x=>x.id===id);if(!e)return;
+  const d=document.getElementById('ovDate').value,s=document.getElementById('ovStatus').value;
+  if(!d){toast('Selecione uma data válida.');return}
+  e.overrides=e.overrides||{};
+  if(s==='auto')delete e.overrides[d];else e.overrides[d]=s;
+  save();closeModal();render();toast('Escala atualizada.');
+}
+
+function driversPage(){
+  return head('EQUIPE','Motoristas','Cadastre usuários individuais e copie o link exclusivo da área de cada motorista.',`<button class="btn primary" onclick="openDriver()">＋ Novo motorista</button>`)
+    +`<div class="card">${state.drivers.length?`<div class="tablewrap"><table><thead><tr><th>Motorista</th><th>Usuário</th><th>Telefone</th><th>Acesso</th><th>Ações</th></tr></thead><tbody>${state.drivers.map(d=>`<tr><td class="person">${esc(d.name)}</td><td>${esc(d.user)}</td><td>${esc(d.phone||'—')}</td><td><span class="pill green">Ativo</span></td><td><div class="actions"><button class="btn small" onclick="copyDriverLink('${d.id}')">Link exclusivo</button><button class="btn small" onclick="openDriver('${d.id}')">Editar</button><button class="btn small danger" onclick="deleteDriver('${d.id}')">Excluir</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum motorista cadastrado</b>Cadastre motoristas para atribuir itinerários.</div>'}</div>`;
+}
+function openDriver(id=''){
+  const d=state.drivers.find(x=>x.id===id)||{name:'',user:'',password:'',phone:''};
+  modal(id?'Editar motorista':'Novo motorista',`<form id="driverForm" class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required value="${esc(d.name)}"></div><div class="field"><label>Usuário de acesso *</label><input name="user" required value="${esc(d.user)}"></div><div class="field"><label>Senha *</label><input name="password" required value="${esc(d.password)}"></div><div class="field full"><label>Telefone / WhatsApp</label><input name="phone" value="${esc(d.phone||'')}" placeholder="5511999999999"></div><div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Salvar motorista</button></div></form>`);
+  document.getElementById('driverForm').onsubmit=ev=>{
+    ev.preventDefault();
+    const v=Object.fromEntries(new FormData(ev.target));
+    if(state.drivers.some(x=>String(x.user||'').toLowerCase()===v.user.toLowerCase()&&x.id!==id)){toast('Este usuário já está cadastrado.');return}
+    if(id){const target=state.drivers.find(x=>x.id===id);Object.assign(target,v);}
+    else state.drivers.push({...v,id:uid()});
+    save();closeModal();render();toast('Motorista salvo.');
+  };
+}
+function deleteDriver(id){
+  const linked=state.routes.filter(r=>r.driverId===id).length;
+  const msg=linked?`Este motorista possui ${linked} itinerário(s) vinculado(s). Deseja excluir mesmo assim?`:'Excluir este motorista?';
+  if(!confirm(msg))return;
+  state.drivers=state.drivers.filter(d=>d.id!==id);
+  save();render();toast('Motorista excluído.');
+}
 function driverName(id){return state.drivers.find(d=>d.id===id)?.name||'Motorista removido'}
-function routesPage(){let a=[...state.routes].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));return head('OPERAÇÃO','Itinerários','Monte as paradas, atribua um motorista e acompanhe as confirmações.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)+`<div class="card"><div class="tabs"><button class="${routeTab==='all'?'active':''}" onclick="setRouteTab('all')">Todos</button><button class="${routeTab==='pending'?'active':''}" onclick="setRouteTab('pending')">Aguardando recebimento</button><button class="${routeTab==='received'?'active':''}" onclick="setRouteTab('received')">Recebidos</button></div><div id="routeList">${routeRows(filterRoutes(a))}</div></div>`}function setRouteTab(t){routeTab=t;render()}function filterRoutes(a){return routeTab==='pending'?a.filter(r=>!r.received):routeTab==='received'?a.filter(r=>r.received):a}function routeRows(a){if(!a.length)return '<div class="empty"><b>Nenhum itinerário encontrado</b>Crie um itinerário para distribuir as paradas.</div>';return `<div class="tablewrap"><table><thead><tr><th>Data / Horário</th><th>Motorista</th><th>Funcionários</th><th>Recebimento</th><th>Embarques</th><th>Ações</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${dateBR(r.date)}</b><br><span class="muted">${esc(r.time)}</span></td><td>${esc(driverName(r.driverId))}</td><td>${r.stops.length}</td><td><span class="pill ${r.received?'green':'amber'}">${r.received?'Confirmado':'Pendente'}</span></td><td>${r.stops.filter(s=>s.status==='done').length}/${r.stops.length}</td><td><div class="actions"><button class="btn small" onclick="viewRoute('${r.id}')">Abrir</button><button class="btn small" onclick="copyRoute('${r.id}')">Compartilhar</button></div></td></tr>`).join('')}</tbody></table></div>`}
-function openRoute(){if(!state.drivers.length){toast('Cadastre pelo menos um motorista antes.');go('drivers');return}let date=today(),available=state.employees.filter(e=>e.active!==false&&isWorking(e,date));modal('Criar itinerário',`<form id="routeForm"><div class="formgrid"><div class="field"><label>Data *</label><input name="date" id="routeDate" type="date" required value="${date}"></div><div class="field"><label>Horário de referência *</label><input name="time" type="time" required value="07:00"></div><div class="field"><label>Motorista responsável *</label><select name="driverId" required>${state.drivers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div><div class="field"><label>Observação</label><input name="note" placeholder="Ex.: Entrada GKS"></div></div><div class="notice" style="margin-top:15px">Selecione os funcionários que utilizarão o transporte. A lista inicial considera a escala da data escolhida; você pode incluir FT ou exceções manualmente.</div><div id="routeEmployees">${routeEmployeeChecks(available)}</div><div class="field" style="margin-top:12px"><label>Ordem das paradas</label><select id="routeOrder"><option value="time">Horário de embarque (mais cedo primeiro)</option><option value="manual">Ordem alfabética</option></select></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Criar e enviar itinerário</button></div></form>`);document.getElementById('routeDate').onchange=()=>{let d=document.getElementById('routeDate').value,avail=state.employees.filter(e=>e.active!==false&&isWorking(e,d));document.getElementById('routeEmployees').innerHTML=routeEmployeeChecks(avail)};document.getElementById('routeForm').onsubmit=ev=>{ev.preventDefault();let f=Object.fromEntries(new FormData(ev.target)),ids=[...document.querySelectorAll('input[name="empIds"]:checked')].map(x=>x.value);if(!ids.length){toast('Selecione pelo menos um funcionário.');return}let stops=ids.map(id=>{let e=state.employees.find(x=>x.id===id);return{employeeId:id,time:e.time,status:'pending',confirmedAt:null}});if(document.getElementById('routeOrder').value==='time')stops.sort((a,b)=>a.time.localeCompare(b.time));else stops.sort((a,b)=>employeeName(a.employeeId).localeCompare(employeeName(b.employeeId)));let r={...f,id:uid(),stops,received:false,created:new Date().toISOString(),events:[]};state.routes.push(r);event(r,'Itinerário criado e atribuído a '+driverName(r.driverId));save();closeModal();render();toast('Itinerário criado. O motorista verá ao entrar no sistema.')};}
-function routeEmployeeChecks(a){if(!a.length)return '<div class="empty">Não há funcionários escalados nesta data. Você pode cadastrar ou ajustar a escala antes de montar o itinerário.</div>';return `<div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:8px">${a.map(e=>`<label style="display:flex;gap:10px;padding:8px;border-bottom:1px solid #f0f2f6;align-items:center"><input type="checkbox" name="empIds" value="${e.id}" checked><span style="flex:1"><b>${esc(e.name)}</b><small class="muted" style="display:block">${esc(e.address)}</small></span><b>${esc(e.time)}</b></label>`).join('')}</div>`}function employeeName(id){return state.employees.find(e=>e.id===id)?.name||'Funcionário removido'}function event(r,msg){r.events=r.events||[];r.events.push({at:new Date().toISOString(),message:msg})}
-function viewRoute(id){let r=state.routes.find(x=>x.id===id);if(!r)return;modal('Detalhes do itinerário',`<div class="notice">${dateBR(r.date)} · ${esc(r.time)} · Motorista: ${esc(driverName(r.driverId))}</div><div class="timeline">${r.stops.map((s,i)=>{let e=state.employees.find(x=>x.id===s.employeeId)||{};return `<div class="stop ${s.status==='done'?'done':''}"><div class="stophead"><div><div class="stopname">${i+1}. ${esc(e.name||'Funcionário removido')}</div><div class="stopaddress">${esc(s.time)} · ${esc(e.address||'—')} · ${esc(e.phone||'')}</div></div><span class="pill ${s.status==='done'?'green':s.status==='absent'?'red':'amber'}">${statusLabel(s.status)}</span></div></div>`}).join('')}</div><div class="notice">Recebimento pelo motorista: <b>${r.received?'Confirmado em '+new Date(r.receivedAt).toLocaleString('pt-BR'):'Ainda não confirmado'}</b></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="closeModal()">Fechar</button><button class="btn primary" onclick="copyRoute('${r.id}')">Compartilhar</button></div>`)}
-function copyRoute(id){let r=state.routes.find(x=>x.id===id),msg=`ITINERÁRIO · ${dateBR(r.date)}\nHorário: ${r.time}\nMotorista: ${driverName(r.driverId)}\n\n`+r.stops.map((s,i)=>{let e=state.employees.find(x=>x.id===s.employeeId)||{};return `${i+1}. ${e.name||'Funcionário'} — ${s.time}\n${e.address||''}\n${e.phone||''}`}).join('\n\n');if(navigator.share)navigator.share({title:'Itinerário',text:msg}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(msg).then(()=>toast('Itinerário copiado.'));else toast('Compartilhamento não disponível neste navegador.')}
-function myroutePage(){let a=state.routes.filter(r=>r.driverId===session.driverId).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));let r=a.find(x=>x.date===today()&&!x.finished)||a[0];if(!r)return head('ÁREA DO MOTORISTA','Meu itinerário','Aqui aparecerão os itinerários atribuídos ao seu usuário.')+`<div class="card empty"><b>Nenhum itinerário atribuído</b>Quando o ADM enviar uma rota, ela aparecerá nesta tela.</div>`;let done=r.stops.filter(s=>s.status==='done').length,abs=r.stops.filter(s=>s.status==='absent').length;return head('ÁREA DO MOTORISTA','Meu itinerário',`${dateBR(r.date)} · Saída / referência ${esc(r.time)}`)+(!r.received?`<div class="notice warn">Você recebeu um novo itinerário. Confirme o recebimento para registrar que tomou conhecimento.</div>`:`<div class="notice success">Recebimento confirmado em ${new Date(r.receivedAt).toLocaleString('pt-BR')}.</div>`)+`<div class="grid stats">${stat('Paradas',r.stops.length,'⌁')}${stat('Embarcados',done,'✓')}${stat('Não encontrados',abs,'!')}${stat('Pendentes',r.stops.length-done-abs,'◷')}</div><div class="card"><div class="employee-card" style="margin-bottom:17px"><div><h3 class="sectiontitle" style="margin-bottom:3px">Sequência de embarque</h3><span class="muted">${esc(r.note||'Itinerário de transporte')}</span></div>${!r.received?`<button class="btn primary" onclick="receiveRoute('${r.id}')">✓ Confirmar recebimento</button>`:`<span class="pill green">Recebido</span>`}</div><div class="timeline">${r.stops.map((s,i)=>stopMarkup(r,s,i)).join('')}</div></div>`}
-function stopMarkup(r,s,i){let e=state.employees.find(x=>x.id===s.employeeId)||{},done=s.status==='done',abs=s.status==='absent';let text=encodeURIComponent(`Olá, ${e.name||'tudo bem'}. Seu horário de embarque era às ${s.time}, mas você não está no ponto de embarque. Por favor, entre em contato.`),phone=(e.phone||'').replace(/\D/g,'');return `<div class="stop ${done?'done':''}"><div class="stophead"><div><div class="muted" style="font-size:11px;font-weight:800">PARADA ${String(i+1).padStart(2,'0')} · ${esc(s.time)}</div><div class="stopname">${esc(e.name||'Funcionário removido')}</div><div class="stopaddress">⌖ ${esc(e.address||'Endereço não disponível')}</div><div class="stopaddress">☎ ${esc(e.phone||'Telefone não cadastrado')}</div></div><span class="pill ${done?'green':abs?'red':'amber'}">${statusLabel(s.status)}</span></div>${!done&&!abs?`<div class="stopactions"><button class="btn good small" onclick="setStop('${r.id}','${s.employeeId}','done')">✓ Confirmar no ponto</button><button class="btn danger small" onclick="setStop('${r.id}','${s.employeeId}','absent')">Não está no ponto</button><a class="btn small" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${text}">WhatsApp ↗</a></div>`:`<div class="stopactions"><span class="muted" style="font-size:11px">Registrado ${s.updatedAt?'às '+new Date(s.updatedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</span><button class="btn small" onclick="setStop('${r.id}','${s.employeeId}','pending')">Desfazer</button></div>`}</div>`}
-function receiveRoute(id){let r=state.routes.find(x=>x.id===id);r.received=true;r.receivedAt=new Date().toISOString();event(r,'Motorista confirmou recebimento');save();render();toast('Recebimento registrado.')}
-function setStop(rid,eid,status){let r=state.routes.find(x=>x.id===rid),s=r.stops.find(x=>x.employeeId===eid);s.status=status;s.updatedAt=new Date().toISOString();s.confirmedAt=status==='done'?s.updatedAt:null;event(r,employeeName(eid)+': '+statusLabel(status));if(r.stops.every(x=>x.status==='done'||x.status==='absent'))r.finished=true;else r.finished=false;save();render();toast('Status da parada atualizado.')}
-function historyPage(){let a=[...state.routes].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));return head('REGISTROS','Histórico de itinerários','Consulte rotas anteriores, recebimentos e ocorrências.')+`<div class="card">${routeRows(a)}</div>`}function driverHistoryPage(){let a=state.routes.filter(r=>r.driverId===session.driverId).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));return head('REGISTROS','Meu histórico','Itinerários atribuídos ao seu usuário.')+`<div class="card">${routeRows(a)}</div>`}
-function modal(title,body){document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div>${body}</div></div>`}function closeModal(){document.getElementById('modalRoot').innerHTML=''}
-// Expose handlers used by inline UI actions.
-Object.assign(window,{login,logout,toggleSidebar,go,openEmployee,filterEmployees,toggleEmployee,renderRoster,quickOverride,openOverride,saveOverride,openDriver,deleteDriver,openRoute,setRouteTab,viewRoute,copyRoute,receiveRoute,setStop,closeModal});
-</script></body></html>
+
+function routesPage(){
+  const a=[...state.routes].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+  return head('OPERAÇÃO','Itinerários','Monte as paradas, atribua um motorista e acompanhe as confirmações.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)
+    +`<div class="card"><div class="tabs"><button class="${routeTab==='all'?'active':''}" onclick="setRouteTab('all')">Todos</button><button class="${routeTab==='pending'?'active':''}" onclick="setRouteTab('pending')">Aguardando recebimento</button><button class="${routeTab==='received'?'active':''}" onclick="setRouteTab('received')">Recebidos</button></div><div id="routeList">${routeRows(filterRoutes(a),true)}</div></div>`;
+}
+function setRouteTab(t){routeTab=t;render()}
+function filterRoutes(a){return routeTab==='pending'?a.filter(r=>!r.received):routeTab==='received'?a.filter(r=>r.received):a}
+function routeRows(a,allowManage=false){
+  if(!a.length)return '<div class="empty"><b>Nenhum itinerário encontrado</b>Crie um itinerário para distribuir as paradas.</div>';
+  return `<div class="tablewrap"><table><thead><tr><th>Data / Horário</th><th>Motorista</th><th>Funcionários</th><th>Recebimento</th><th>Embarques</th><th>Ações</th></tr></thead><tbody>${a.map(r=>`<tr><td><b>${dateBR(r.date)}</b><br><span class="muted">${esc(r.time)}</span></td><td>${esc(driverName(r.driverId))}</td><td>${r.stops.length}</td><td><span class="pill ${r.received?'green':'amber'}">${r.received?'Confirmado':'Pendente'}</span></td><td>${r.stops.filter(s=>s.status==='done').length}/${r.stops.length}</td><td><div class="actions"><button class="btn small" onclick="viewRoute('${r.id}')">Abrir</button><button class="btn small" onclick="copyRoute('${r.id}')">Compartilhar</button>${allowManage&&session?.role==='adm'?`<button class="btn small" onclick="openRoute('${r.id}')">Editar</button><button class="btn small danger" onclick="deleteRoute('${r.id}')">Excluir</button>`:''}</div></td></tr>`).join('')}</tbody></table></div>`;
+}
+function openRoute(editId=''){
+  if(!state.drivers.length){toast('Cadastre pelo menos um motorista antes.');go('drivers');return}
+  const existing=editId?state.routes.find(x=>x.id===editId):null;
+  const date=existing?.date||today();
+  const activeEmps=state.employees.filter(e=>e.active!==false);
+  const selectedIds=existing?existing.stops.map(s=>s.employeeId):activeEmps.filter(e=>isWorking(e,date)).map(e=>e.id);
+  modal(existing?'Editar itinerário':'Criar itinerário',`<form id="routeForm"><div class="formgrid"><div class="field"><label>Data *</label><input name="date" id="routeDate" type="date" required value="${esc(date)}"></div><div class="field"><label>Horário de referência *</label><input name="time" type="time" required value="${esc(existing?.time||'07:00')}"></div><div class="field"><label>Motorista responsável *</label><select name="driverId" required>${state.drivers.map(d=>`<option value="${d.id}" ${existing?.driverId===d.id?'selected':''}>${esc(d.name)}</option>`).join('')}</select></div><div class="field"><label>Observação</label><input name="note" value="${esc(existing?.note||'')}" placeholder="Ex.: Entrada GKS"></div></div><div class="notice" style="margin-top:15px">Selecione os funcionários que utilizarão o transporte. ${existing?'Alterações mantêm o status das paradas já existentes.':'A lista inicial considera a escala da data escolhida.'}</div><div id="routeEmployees">${routeEmployeeChecks(activeEmps,selectedIds)}</div><div class="field" style="margin-top:12px"><label>Ordem das paradas</label><select id="routeOrder"><option value="time">Horário de embarque (mais cedo primeiro)</option><option value="manual">Ordem alfabética</option></select></div><div style="display:flex;justify-content:flex-end;gap:8px;margin-top:18px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">${existing?'Salvar alterações':'Criar e enviar itinerário'}</button></div></form>`);
+  document.getElementById('routeDate').onchange=()=>{
+    const d=document.getElementById('routeDate').value;
+    const ids=activeEmps.filter(e=>isWorking(e,d)).map(e=>e.id);
+    document.getElementById('routeEmployees').innerHTML=routeEmployeeChecks(activeEmps,ids);
+  };
+  document.getElementById('routeForm').onsubmit=ev=>{
+    ev.preventDefault();
+    const f=Object.fromEntries(new FormData(ev.target));
+    const ids=[...document.querySelectorAll('input[name="empIds"]:checked')].map(x=>x.value);
+    if(!ids.length){toast('Selecione pelo menos um funcionário.');return}
+    const order=document.getElementById('routeOrder').value;
+    const stops=ids.map(id=>{
+      const prev=existing?.stops.find(s=>s.employeeId===id);
+      const e=state.employees.find(x=>x.id===id);
+      return prev?{...prev,time:e?.time||prev.time}:{employeeId:id,time:e?.time||'07:00',status:'pending',confirmedAt:null};
+    });
+    if(order==='time')stops.sort((a,b)=>a.time.localeCompare(b.time));
+    else stops.sort((a,b)=>employeeName(a.employeeId).localeCompare(employeeName(b.employeeId)));
+    if(existing){
+      Object.assign(existing,f,{stops,finished:stops.every(x=>x.status==='done'||x.status==='absent')});
+      event(existing,'Itinerário atualizado por '+session.user);
+      save();closeModal();render();toast('Itinerário atualizado.');
+    }else{
+      const r={...f,id:uid(),stops,received:false,created:new Date().toISOString(),events:[]};
+      state.routes.push(r);
+      event(r,'Itinerário criado e atribuído a '+driverName(r.driverId));
+      save();closeModal();render();toast('Itinerário criado. O motorista verá na página exclusiva dele.');
+    }
+  };
+}
+function routeEmployeeChecks(a,selectedIds=[]){
+  if(!a.length)return '<div class="empty">Não há funcionários ativos cadastrados.</div>';
+  return `<div style="max-height:220px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:8px">${a.map(e=>`<label style="display:flex;gap:10px;padding:8px;border-bottom:1px solid #f0f2f6;align-items:center"><input type="checkbox" name="empIds" value="${e.id}" ${selectedIds.includes(e.id)?'checked':''}><span style="flex:1"><b>${esc(e.name)}</b><small class="muted" style="display:block">${esc(e.address)}${e.reference?' · Obs.: '+esc(e.reference):''}</small></span><b>${esc(e.time)}</b></label>`).join('')}</div>`;
+}
+function deleteRoute(id){
+  if(!confirm('Excluir este itinerário?'))return;
+  state.routes=state.routes.filter(r=>r.id!==id);
+  save();render();toast('Itinerário excluído.');
+}
+function employeeName(id){return state.employees.find(e=>e.id===id)?.name||'Funcionário removido'}
+function event(r,msg){r.events=r.events||[];r.events.push({at:new Date().toISOString(),message:msg})}
+
+function viewRoute(id){
+  const r=state.routes.find(x=>x.id===id);if(!r)return;
+  const evs=[...(r.events||[])].reverse();
+  const fullGps=mapsFullRouteUrl(r);
+  modal('Detalhes do itinerário',`<div class="notice">${dateBR(r.date)} · ${esc(r.time)} · Motorista: ${esc(driverName(r.driverId))}</div>${fullGps?`<div style="margin-bottom:14px"><a class="btn gps small" target="_blank" rel="noopener" href="${fullGps}">🗺 Abrir rota completa no Google Maps ↗</a></div>`:''}<div class="timeline">${r.stops.map((s,i)=>{const e=state.employees.find(x=>x.id===s.employeeId)||{};return `<div class="stop ${s.status==='done'?'done':''}"><div class="stophead"><div><div class="stopname">${i+1}. ${esc(e.name||'Funcionário removido')}</div><div class="stopaddress">${esc(s.time)} · ${esc(e.address||'—')} · ${esc(e.phone||'')}</div>${e.reference?`<span class="ref-note">Obs./Ref.: ${esc(e.reference)}</span>`:''}</div><span class="pill ${s.status==='done'?'green':s.status==='absent'?'red':'amber'}">${statusLabel(s.status)}</span></div></div>`}).join('')}</div><div class="notice">Recebimento pelo motorista: <b>${r.received?'Confirmado em '+new Date(r.receivedAt).toLocaleString('pt-BR'):'Ainda não confirmado'}</b></div><div class="field" style="margin-bottom:14px"><label>Linha do tempo de auditoria</label><ul class="audit">${evs.length?evs.map(x=>`<li><b>${new Date(x.at).toLocaleString('pt-BR')}</b> — ${esc(x.message)}</li>`).join(''):'<li class="muted">Sem eventos registrados.</li>'}</ul></div><div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="closeModal()">Fechar</button><button class="btn primary" onclick="copyRoute('${r.id}')">Compartilhar</button></div>`);
+}
+function copyRoute(id){
+  const r=state.routes.find(x=>x.id===id);if(!r)return;
+  const msg=`ITINERÁRIO · ${dateBR(r.date)}\nHorário: ${r.time}\nMotorista: ${driverName(r.driverId)}\n\n`+r.stops.map((s,i)=>{const e=state.employees.find(x=>x.id===s.employeeId)||{};return `${i+1}. ${e.name||'Funcionário'} — ${s.time}\n${e.address||''}${e.reference?`\nObs./Ref.: ${e.reference}`:''}\n${e.phone||''}`}).join('\n\n');
+  if(navigator.share){navigator.share({title:'Itinerário',text:msg}).then(()=>toast('Itinerário compartilhado.')).catch(()=>copyFallback(msg))}
+  else copyFallback(msg);
+}
+function copyFallback(msg){
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(msg).then(()=>toast('Itinerário copiado.')).catch(()=>toast('Não foi possível copiar automaticamente.'))}
+  else toast('Compartilhamento não disponível neste navegador.');
+}
+
+function accountPage(){
+  const adm=state.admin||{name:'Administrador',email:'',password:''};
+  return head('CONFIGURAÇÕES','Minha conta ADM','Gerencie seu e-mail de acesso e defina ou altere sua senha.')
+    +`<div class="card" style="max-width:620px">
+      ${!adm.password?`<div class="notice warn">Sua conta ainda não tem senha definida. Cadastre uma senha abaixo para proteger o acesso ao painel.</div>`:`<div class="notice success">Senha ativa cadastrada para <b>${esc(adm.email)}</b>.</div>`}
+      <form onsubmit="saveAdminAccount(event)" class="formgrid">
+        <div class="field full"><label>Nome do administrador *</label><input name="name" required value="${esc(adm.name)}"></div>
+        <div class="field full"><label>E-mail de acesso *</label><input name="email" type="email" required value="${esc(adm.email)}"></div>
+        <div class="field"><label>${adm.password?'Nova senha (deixe em branco para manter)':'Cadastrar senha *'}</label><input name="password" type="password" ${adm.password?'':'required'} minlength="4" placeholder="Mínimo 4 caracteres"></div>
+        <div class="field"><label>Confirmar senha</label><input name="confirm" type="password" ${adm.password?'':'required'} minlength="4" placeholder="Repita a senha"></div>
+        <div class="full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
+          <button type="submit" class="btn primary">Salvar dados de acesso</button>
+        </div>
+      </form>
+    </div>`;
+}
+function saveAdminAccount(ev){
+  ev.preventDefault();
+  const f=Object.fromEntries(new FormData(ev.target));
+  const email=String(f.email||'').trim().toLowerCase();
+  const name=String(f.name||'').trim()||'Administrador';
+  const pass=String(f.password||'');
+  const confirmPass=String(f.confirm||'');
+  if(!email||!email.includes('@')){toast('Informe um e-mail válido.');return}
+  if(pass||confirmPass){
+    if(pass.length<4){toast('A senha deve ter pelo menos 4 caracteres.');return}
+    if(pass!==confirmPass){toast('As senhas não coincidem.');return}
+  }
+  state.admin={
+    ...(state.admin||{}),
+    name,
+    email,
+    password:pass?pass:(state.admin?.password||''),
+    updatedAt:new Date().toISOString()
+  };
+  save();
+  session.user=name;
+  session.email=email;
+  document.getElementById('sideUser').textContent=name;
+  document.getElementById('avatar').textContent=name.charAt(0).toUpperCase();
+  render();
+  toast('Dados de acesso salvos com sucesso.');
+}
+
+function myroutePage(){
+  const a=state.routes.filter(r=>r.driverId===session.driverId).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+  const todayPending=a.find(x=>x.date===today()&&!x.finished);
+  const todayFinished=a.some(x=>x.date===today()&&x.finished);
+  const r=todayPending||(!todayFinished?a[0]:null);
+  if(!r){
+    return head('ÁREA DO MOTORISTA','Meu itinerário','Aqui aparecerão os itinerários atribuídos ao seu usuário.')
+      +`<div class="card empty"><b>${todayFinished?'Itinerários de hoje concluídos':'Nenhum itinerário atribuído'}</b>${todayFinished?'Todos os embarques de hoje foram registrados. Consulte o Histórico para revisar.':'Quando o ADM enviar uma rota, ela aparecerá nesta tela.'}</div>`;
+  }
+  const done=r.stops.filter(s=>s.status==='done').length,abs=r.stops.filter(s=>s.status==='absent').length;
+  const fullGps=mapsFullRouteUrl(r);
+  return head('ÁREA DO MOTORISTA','Meu itinerário',`${dateBR(r.date)} · Saída / referência ${esc(r.time)}`,fullGps?`<a class="btn gps" target="_blank" rel="noopener" href="${fullGps}">🗺 Rota completa no Maps ↗</a>`:'')
+    +(!r.received?`<div class="notice warn">Você recebeu um novo itinerário. Confirme o recebimento para registrar que tomou conhecimento.</div>`:`<div class="notice success">Recebimento confirmado em ${new Date(r.receivedAt).toLocaleString('pt-BR')}.</div>`)
+    +`<div class="grid stats">${stat('Paradas',r.stops.length,'⌁')}${stat('Embarcados',done,'✓')}${stat('Não encontrados',abs,'!')}${stat('Pendentes',r.stops.length-done-abs,'◷')}</div>`
+    +`<div class="card"><div class="employee-card" style="margin-bottom:17px"><div><h3 class="sectiontitle" style="margin-bottom:3px">Sequência de embarque</h3><span class="muted">${esc(r.note||'Itinerário de transporte')}</span></div>${!r.received?`<button class="btn primary" onclick="receiveRoute('${r.id}')">✓ Confirmar recebimento</button>`:`<span class="pill green">Recebido</span>`}</div><div class="timeline">${r.stops.map((s,i)=>stopMarkup(r,s,i)).join('')}</div></div>`;
+}
+function stopMarkup(r,s,i){
+  const e=state.employees.find(x=>x.id===s.employeeId)||{},done=s.status==='done',abs=s.status==='absent';
+  const text=encodeURIComponent(`Olá, ${e.name||'tudo bem'}. Seu horário de embarque era às ${s.time}, mas você não está no ponto de embarque. Por favor, entre em contato.`);
+  const phone=(e.phone||'').replace(/\D/g,'');
+  const gMaps=e.address?mapsStopUrl(e.address):'';
+  const waze=e.address?wazeStopUrl(e.address):'';
+  return `<div class="stop ${done?'done':''}"><div class="stophead"><div><div class="muted" style="font-size:11px;font-weight:800">PARADA ${String(i+1).padStart(2,'0')} · ${esc(s.time)}</div><div class="stopname">${esc(e.name||'Funcionário removido')}</div><div class="stopaddress">⌖ ${esc(e.address||'Endereço não disponível')}</div>${e.reference?`<span class="ref-note">Obs./Ref.: ${esc(e.reference)}</span>`:''}<div class="stopaddress">☎ ${esc(e.phone||'Telefone não cadastrado')}</div></div><span class="pill ${done?'green':abs?'red':'amber'}">${statusLabel(s.status)}</span></div>${!done&&!abs?`<div class="stopactions"><button class="btn good small" onclick="setStop('${r.id}','${s.employeeId}','done')">✓ Confirmar no ponto</button><button class="btn danger small" onclick="setStop('${r.id}','${s.employeeId}','absent')">Não está no ponto</button>${gMaps?`<a class="btn gps small" target="_blank" rel="noopener" href="${gMaps}">Google Maps ↗</a>`:''}${waze?`<a class="btn small" target="_blank" rel="noopener" href="${waze}">Waze ↗</a>`:''}<a class="btn small" target="_blank" rel="noopener" href="https://wa.me/${phone}?text=${text}">WhatsApp ↗</a></div>`:`<div class="stopactions"><span class="muted" style="font-size:11px">Registrado ${s.updatedAt?'às '+new Date(s.updatedAt).toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):''}</span><button class="btn small" onclick="setStop('${r.id}','${s.employeeId}','pending')">Desfazer</button></div>`}</div>`;
+}
+function receiveRoute(id){const r=state.routes.find(x=>x.id===id);if(!r)return;r.received=true;r.receivedAt=new Date().toISOString();event(r,'Motorista confirmou recebimento');save();render();toast('Recebimento registrado.')}
+function setStop(rid,eid,status){
+  const r=state.routes.find(x=>x.id===rid),s=r?.stops.find(x=>x.employeeId===eid);if(!r||!s)return;
+  s.status=status;s.updatedAt=new Date().toISOString();s.confirmedAt=status==='done'?s.updatedAt:null;
+  event(r,employeeName(eid)+': '+statusLabel(status));
+  r.finished=r.stops.every(x=>x.status==='done'||x.status==='absent');
+  save();render();toast('Status da parada atualizado.');
+}
+
+function historyPage(){
+  const a=[...state.routes].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+  const actions=`<div class="actions"><button class="btn small" onclick="exportData()">Exportar JSON</button><button class="btn small" onclick="document.getElementById('importFile').click()">Importar JSON</button></div>`;
+  return head('REGISTROS','Histórico de itinerários','Consulte rotas anteriores, recebimentos e ocorrências.',actions)+`<div class="card">${routeRows(a,true)}</div>`;
+}
+function driverHistoryPage(){
+  const a=state.routes.filter(r=>r.driverId===session.driverId).sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+  return head('REGISTROS','Meu histórico','Itinerários atribuídos ao seu usuário.')+`<div class="card">${routeRows(a,false)}</div>`;
+}
+function exportData(){
+  const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=`itinerario-backup-${today()}.json`;a.click();
+  URL.revokeObjectURL(url);toast('Backup JSON exportado.');
+}
+function importData(ev){
+  const file=ev.target.files?.[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{
+    try{
+      const parsed=JSON.parse(reader.result);
+      state={admin:parsed.admin||null,employees:parsed.employees||[],drivers:parsed.drivers||[],routes:parsed.routes||[],events:parsed.events||[]};
+      save();render();toast('Backup importado com sucesso.');
+    }catch(e){toast('Arquivo JSON inválido.');}
+    ev.target.value='';
+  };
+  reader.readAsText(file);
+}
+
+function modal(title,body){document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div>${body}</div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML=''}
+
+Object.assign(window,{renderLoginMode,login,logout,toggleSidebar,go,openEmployee,filterEmployees,toggleEmployee,renderRoster,quickOverride,openOverride,saveOverride,openDriver,deleteDriver,copyDriverLink,openRoute,deleteRoute,setRouteTab,viewRoute,copyRoute,receiveRoute,setStop,exportData,importData,saveAdminAccount,closeModal});
+renderLoginMode();
+</script>
+</body>
+</html>
