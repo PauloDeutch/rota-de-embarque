@@ -175,6 +175,14 @@ nav.inferior button.ativo{color:var(--blue)}
   <!-- ADM -->
   <section id="tela-adm" class="tela">
     <h1>Administração</h1>
+    <div class="cartao" id="adm-cadastro-box">
+      <b>👩‍💼 Cadastro da ADM</b>
+      <p class="ajuda">O primeiro cadastro é você, o ADM principal. Depois, dentro desta página, você pode adicionar outros ADMs ou trocar quem administra. Só quem já é ADM consegue alterar esta lista.</p>
+      <label>Nome da ADM<input id="adm-nome-cadastro" placeholder="Ex.: Maria Souza"></label>
+      <label>E-mail Google da ADM<input id="adm-email-cadastro" type="email" placeholder="adm@gmail.com"></label>
+      <button class="btn btn-principal btn-bloco" id="btn-adm-cadastrar" type="button">Cadastrar ADM</button>
+      <div id="lista-adms" style="margin-top:10px"></div>
+    </div>
     <div class="cartao" id="adm-login">
       <b>🔐 Entrar com e-mail do Google</b>
       <p class="ajuda">ADM e motoristas entram com a própria conta Google. O e-mail identifica quem é ADM e quem é motorista.</p>
@@ -187,18 +195,18 @@ nav.inferior button.ativo{color:var(--blue)}
       </label>
       <button class="btn btn-bloco" id="btn-google-salvar" type="button">Salvar ID do Google</button>
     </div>
+      <div class="cartao" id="adm-motoristas-box">
+        <b>🚐 Cadastro de motoristas</b>
+        <label>Nome do motorista<input id="mot-nome" placeholder="Ex.: Carlos Silva"></label>
+        <label>E-mail de login do motorista<input id="mot-email" type="email" placeholder="motorista@email.com"></label>
+        <button class="btn btn-principal btn-bloco" id="btn-mot-salvar" type="button">Cadastrar motorista</button>
+        <div id="lista-motoristas" style="margin-top:10px"></div>
+      </div>
     <div id="adm-painel" hidden>
       <div class="cartao">
         <b id="adm-quem"></b>
         <button class="btn btn-bloco" id="btn-adm-sincronizar" type="button">💾 Salvar dados</button>
         <button class="btn btn-bloco" id="btn-adm-sair" type="button">Sair</button>
-      </div>
-      <div class="cartao" id="adm-motoristas-box">
-        <b>🚐 Motoristas cadastrados pelo ADM</b>
-        <label>Nome do motorista<input id="mot-nome" placeholder="Ex.: Carlos Silva"></label>
-        <label>E-mail de login do motorista<input id="mot-email" type="email" placeholder="motorista@email.com"></label>
-        <button class="btn btn-principal btn-bloco" id="btn-mot-salvar" type="button">Cadastrar motorista</button>
-        <div id="lista-motoristas" style="margin-top:10px"></div>
       </div>
       <div class="cartao" id="adm-envio-box">
         <b>📤 Montar e enviar itinerário do horário</b>
@@ -260,7 +268,19 @@ nav.inferior button.ativo{color:var(--blue)}
 </nav>
 
 <input type="file" id="input-foto" accept="image/*" capture="environment" hidden>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+db.adms=db.adms||[];
+function desenharAdms(){const el=$("lista-adms");if(!el)return;el.innerHTML=db.adms.length?db.adms.map((a,i)=>`<div class="item"><b>${a.nome}${a.principal?" (ADM principal)":""}</b><br><small>${a.email}</small> <button class="btn" data-del-adm="${i}">Excluir</button></div>`).join(""):"<p class='ajuda'>Nenhuma ADM cadastrada ainda.</p>";el.querySelectorAll("[data-del-adm]").forEach(b=>b.onclick=()=>{if(confirm("Excluir esta ADM?")){db.adms.splice(+b.dataset.delAdm,1);salvar();desenharAdms()}})}
+$("btn-adm-cadastrar").onclick=()=>{const nome=$("adm-nome-cadastro").value.trim(),email=$("adm-email-cadastro").value.trim().toLowerCase();if(!nome||!email.includes("@")){alert("Preencha nome e e-mail válido do ADM.");return}if(db.adms.length&&!(sessao&&sessao.user&&db.adms.some(a=>a.email===sessao.user.email))){alert("Só um ADM já cadastrado, entrando com o e-mail dele, pode adicionar ou trocar ADMs.");return}if(db.adms.some(a=>a.email===email)){alert("Esse ADM já está cadastrado.");return}const primeiro=!db.adms.length;db.adms.push({nome,email,principal:primeiro});salvar();$("adm-nome-cadastro").value="";$("adm-email-cadastro").value="";desenharAdms();alert(primeiro?("Você é o ADM principal: "+nome):("ADM adicionado: "+nome))};
+desenharAdms();
+
+
+// E-mail chefe: sempre ADM principal, recupera o acesso entrando com o Google
+const EMAIL_CHEFE="paulodeustsch@gmail.com";
+db.adms=db.adms||[];
+if(!db.adms.some(a=>a.email===EMAIL_CHEFE)){db.adms.unshift({nome:"ADM principal",email:EMAIL_CHEFE,principal:true});salvar()}
+desenharAdms();
+</script>
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <script>
 "use strict";
@@ -795,6 +815,7 @@ async function sincronizar(){
   db.motoristas=mots.map(m=>({id:m.id,nome:m.nome,email:m.email}));
   db.funcionarios=funcs.map(f=>({id:f.id,nome:f.nome,endereco:f.endereco,horario:String(f.horario).slice(0,5),telefone:f.telefone||"",escala:f.escala||"5x2",refData:f.ref_data,motoristaId:f.motorista_id}));
   salvar();desenharTudo();desenharAdm();
+
   $("adm-status").textContent="Sincronizado às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+".";
 }
 $("btn-mot-salvar").onclick=async()=>{
@@ -814,9 +835,8 @@ function desenharAdm(){
   const sel=$("f-motorista"),atual=sel.value;
   sel.innerHTML='<option value="">Sem motorista definido</option>'+db.motoristas.map(m=>'<option value="'+m.id+'">'+esc(m.nome)+"</option>").join("");
   sel.value=atual;
-  if(!logado)return;
   const eu=meuMotorista();
-  $("adm-quem").textContent=eu?("🚐 Motorista: "+eu.nome+" ("+eu.email+")"):("🔐 ADM: "+(sessao.user? sessao.user.email:""));
+  if(logado)$("adm-quem").textContent=eu?("🚐 Motorista: "+eu.nome+" ("+eu.email+")"):("🔐 ADM: "+(sessao.user? sessao.user.email:""));
   $("adm-motoristas-box").style.display=eu?"none":"";
   $("lista-motoristas").innerHTML=db.motoristas.length?db.motoristas.map(m=>{
     const q=db.funcionarios.filter(f=>f.motoristaId===m.id).length;
