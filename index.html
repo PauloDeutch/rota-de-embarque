@@ -203,10 +203,10 @@ nav.inferior button.ativo{color:var(--blue)}
       <label>Seu e-mail Google (se o botão não carregar)<input id="adm-email" type="email" placeholder="seuemail@gmail.com"></label>
       <button class="btn btn-principal btn-bloco" id="btn-adm-entrar" type="button">Entrar com este e-mail</button>
       <p class="ajuda" id="adm-status"></p>
-      <label>ID do cliente Google (configuração única, gratuita)
+      <label style="display:none">ID do cliente Google
         <input id="google-client" placeholder="xxxx.apps.googleusercontent.com">
       </label>
-      <button class="btn btn-bloco" id="btn-google-salvar" type="button">Salvar ID do Google</button>
+      <button class="btn btn-bloco" id="btn-google-salvar" type="button" style="display:none">Salvar ID do Google</button>
     </div>
       <div class="cartao" id="adm-motoristas-box">
         <b>🚐 Cadastro de motoristas</b>
@@ -243,7 +243,7 @@ nav.inferior button.ativo{color:var(--blue)}
         <button class="btn btn-principal btn-bloco" id="btn-env-enviar" type="button">✅ Enviar para o motorista</button>
         <p class="ajuda" id="env-status"></p>
       </div>
-      <div class="cartao">
+      <div class="cartao" style="display:none">
         <b>🗂️ Itinerários separados por motorista</b>
         <p class="ajuda">Cada funcionário cadastrado na aba Funcionários é ligado a um motorista aqui. O motorista, ao entrar com o e-mail dele, vê só o itinerário dele.</p>
         <div id="adm-itinerarios"></div>
