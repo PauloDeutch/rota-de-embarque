@@ -184,10 +184,6 @@ nav.inferior button.ativo{color:var(--blue)}
       <button class="btn btn-principal btn-bloco" id="btn-mot-login" type="button">Entrar e ver meus itinerários</button>
       <p class="ajuda" id="mot-login-status"></p>
     </div>
-    <div class="cartao">
-      <b>🗓️ Meus itinerários cadastrados</b>
-      <div id="mot-itinerarios"><p class="ajuda">Entre com seu e-mail para carregar seus itinerários.</p></div>
-    </div>
   </section>
   <!-- ADM -->
   <section id="tela-adm" class="tela">
@@ -220,13 +216,19 @@ nav.inferior button.ativo{color:var(--blue)}
         <p class="ajuda" id="mot-status"></p><div id="lista-motoristas" style="margin-top:10px"></div>
       </div>
     <div id="adm-painel" hidden>
+      <div class="cartao" style="background:linear-gradient(135deg,#0b3d91,#071a33);color:#fff">
+        <b style="font-size:18px">Painel profissional da ADM</b>
+        <p style="margin:6px 0">Cadastro de funcionários, cadastro de motoristas, itinerários e seleção por data e horário de embarque.</p>
+        <button class="btn btn-bloco" type="button" onclick="mostrar('funcionarios')">👥 Cadastro de funcionários</button>
+        <button class="btn btn-bloco" type="button" onclick="mostrar('itinerario')">🗺️ Itinerários e mapa</button>
+      </div>
       <div class="cartao">
         <b id="adm-quem"></b>
         <button class="btn btn-bloco" id="btn-adm-sincronizar" type="button">💾 Salvar dados</button>
         <button class="btn btn-bloco" id="btn-adm-sair" type="button">Sair</button>
       </div>
       <div class="cartao" id="adm-envio-box">
-        <b>📤 Montar e enviar itinerário do horário</b>
+        <b>📤 Seleção de funcionários para a data de trabalho</b><p class="ajuda">Escolha a data, o tipo e o horário de embarque. A lista mostra cada funcionário com horário e endereço para selecionar quem vai.</p>
         <label>Data<input id="env-data" type="date"></label>
         <label>Tipo
           <select id="env-tipo">
