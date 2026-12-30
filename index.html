@@ -257,13 +257,9 @@ nav.inferior button.ativo{color:var(--blue)}
       <p>Os dados ficam salvos neste aparelho e não somem ao fechar o aplicativo. Faça cópia de segurança com frequência.</p>
       <button class="btn btn-principal btn-bloco" id="btn-exportar" type="button">⬇ Exportar cópia de segurança</button>
       <button class="btn btn-bloco" id="btn-csv" type="button">📊 Exportar funcionários em CSV (Excel)</button>
-      <label>Importar funcionários de CSV
-        <input id="input-csv" type="file" accept=".csv,text/csv">
-      </label>
+      
       <p class="ajuda">CSV com colunas: nome;endereco;horario;telefone;escala (5x2 ou 12x36);data de referência (só 12x36).</p>
-      <label>Importar / restaurar cópia
-        <input id="input-importar" type="file" accept="application/json,.json">
-      </label>
+      
       <button class="btn btn-bloco" id="btn-copiar" type="button">📋 Gerar texto da cópia</button>
       <label>Texto da cópia<textarea id="texto-copia" rows="4" placeholder="Cole aqui o texto para restaurar"></textarea></label>
       <button class="btn btn-bloco" id="btn-restaurar-texto" type="button">↩ Restaurar pelo texto</button>
@@ -557,7 +553,7 @@ function restaurar(texto){
     salvar();alert("Cópia restaurada com sucesso.");
   }catch(e){$("erro-config").textContent="Cópia inválida. Confira o arquivo ou o texto colado."}
 }
-$("input-importar").addEventListener("change",async()=>{
+$("input-importar")&&$("input-importar").addEventListener("change",async()=>{
   const arq=$("input-importar").files[0];if(!arq)return;
   restaurar(await arq.text());$("input-importar").value="";
 });
@@ -604,7 +600,7 @@ $("btn-csv").onclick=()=>{
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
   a.download="funcionarios-rota-de-embarque.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
 };
-$("input-csv").addEventListener("change",async()=>{
+$("input-csv")&&$("input-csv").addEventListener("change",async()=>{
   const arq=$("input-csv").files[0];if(!arq)return;
   const texto=await arq.text();$("input-csv").value="";
   const mapa={dom:0,seg:1,ter:2,qua:3,qui:4,sex:5,sab:6,"sáb":6};
