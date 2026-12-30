@@ -182,7 +182,7 @@ nav.inferior button.ativo{color:var(--blue)}
       <b>Entrar como motorista</b>
       <label>Seu e-mail de login<input id="mot-login-email" type="email" placeholder="motorista@email.com"></label>
       <button class="btn btn-principal btn-bloco" id="btn-mot-login" type="button">Entrar e ver meus itinerários</button>
-      <p class="ajuda" id="mot-login-status"></p>
+      <p class="ajuda" id="mot-login-status"></p><div id="mot-confirmacao"></div>
     </div>
   </section>
   <!-- ADM -->
@@ -333,7 +333,7 @@ function linkMaps(end){return "https://www.google.com/maps/search/?api=1&query="
 function linkWhats(tel,nome){
   const n=String(tel||"").replace(/\D/g,"");
   const numero=n.length<=11?"55"+n:n;
-  return "https://wa.me/"+numero+"?text="+encodeURIComponent("Olá, "+nome+"! Sou o motorista da rota de embarque.");
+  return "https://wa.me/"+numero+"?text="+encodeURIComponent("Olá, "+nome+"! Sou o motorista da rota de embarque. Você não está no ponto de embarque.");
 }
 
 // ---------- Navegação ----------
@@ -387,7 +387,7 @@ function desenharRota(){
     el.innerHTML='<div class="numero">'+(i+1)+'</div><div style="flex:1;min-width:0">'
       +'<div class="hora">⏰ '+esc(p.horario.slice(0,5))+'</div>'
       +'<div class="nome">'+esc(p.nome)+' '+selo+'</div>'
-      +'<p class="end">'+esc(p.endereco)+'</p>'
+      +'<p class="end">'+esc(p.endereco)+'</p>'+(p.telefone?'<p class="end">📞 '+esc(p.telefone)+'</p>':'')
       +(r?.foto?'<img class="foto" alt="Foto do local da ausência" src="'+r.foto+'">':"")
       +'<div class="botoes">'
       +'<a class="btn" target="_blank" rel="noopener" href="'+linkMaps(p.endereco)+'">📍 Maps</a>'
@@ -1009,7 +1009,7 @@ function aplicarPortaAdm(){
   const email=sessao&&sessao.user?sessao.user.email:"";
   const ehAdm=!!(email&&(db.adms||[]).some(a=>a.email===email));
   const cadastro=$("adm-cadastro-box"),motoristas=$("adm-motoristas-box"),painel=$("adm-painel");
-  if(cadastro)cadastro.style.display=ehAdm?"":"none";
+  if(cadastro)cadastro.style.display="none";
   if(motoristas)motoristas.style.display=ehAdm?"":"none";
   if(painel)painel.hidden=!ehAdm;
   const login=$("adm-login");if(login)login.hidden=ehAdm;
@@ -1017,6 +1017,24 @@ function aplicarPortaAdm(){
 const desenharTudoPorta=desenharTudo;
 desenharTudo=function(){desenharTudoPorta();aplicarPortaAdm()};
 aplicarPortaAdm();
+
+// Confirmação de recebimento pelo motorista
+function confirmarRecebimento(id){
+  const e=(db.envios||[]).find(x=>x.id===id);if(!e)return;
+  e.confirmado=true;e.confirmadoEm=new Date().toISOString();salvar();desenharTudo();
+  alert("Recebimento confirmado e registrado.");
+}
+
+const desenharAreaMotoristaOriginal=desenharAreaMotorista;
+desenharAreaMotorista=function(){
+  desenharAreaMotoristaOriginal();
+  const el=$("mot-confirmacao");if(!el)return;
+  const eu=meuMotorista();
+  if(!eu){el.innerHTML="";return}
+  const pendentes=(db.envios||[]).filter(e=>e.motoristaId===eu.id&&!e.confirmado);
+  el.innerHTML=pendentes.length?pendentes.map(e=>'<div class="item-lista"><div class="info"><b>📩 Itinerário recebido: '+esc(e.data)+' · '+esc(e.horario)+'</b><div>Confirme para ficar registrado que você recebeu.</div></div><button class="btn btn-ok" type="button" onclick="confirmarRecebimento(\''+e.id+'\')">✅ Confirmar recebimento</button></div>').join(""):'<p class="ajuda">Nenhum itinerário pendente de confirmação.</p>';
+};
+desenharAreaMotorista();
 </script>
 </body>
 </html>
