@@ -207,11 +207,11 @@ function recentRoutes(n){
 }
 
 function employeesPage(){
-  return head('CADASTRO','Funcionários','Cadastre e gerencie os dados, endereços, referências e horários de embarque.',`<div class="actions"><button class="btn" onclick="openImportEmployees()">↑ Importar PDF / Texto</button><button class="btn primary" onclick="openEmployee()">＋ Novo funcionário</button></div>`)
+  return head('CADASTRO','Funcionários','Cadastre e gerencie os dados, endereços, referências e horários de embarque.',`<div class="actions"><button class="btn" onclick="openImportEmployees()">↑ Importar CSV / PDF / Texto</button><button class="btn primary" onclick="openEmployee()">＋ Novo funcionário</button></div>`)
     +`<div class="card"><div class="toolbar"><input id="empSearch" placeholder="Pesquisar por nome, endereço ou referência..." oninput="filterEmployees()" style="max-width:360px;padding:10px;border:1px solid var(--line);border-radius:8px"><span class="muted">${state.employees.length} cadastro(s)</span></div><div id="employeeTable">${employeeRows(state.employees)}</div></div>`;
 }
 function employeeRows(a){
-  if(!a.length)return '<div class="empty"><b>Nenhum funcionário cadastrado</b>Use “Novo funcionário” ou “Importar PDF / Texto” para adicionar.</div>';
+  if(!a.length)return '<div class="empty"><b>Nenhum funcionário cadastrado</b>Use “Novo funcionário” ou “Importar CSV / PDF / Texto” para adicionar.</div>';
   return `<div class="tablewrap"><table><thead><tr><th>Funcionário</th><th>Endereço e referência</th><th>Telefone</th><th>Embarque</th><th>Escala</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map(e=>`<tr><td class="person">${esc(e.name)}</td><td>${esc(e.address)}${e.reference?`<span class="ref-note">Obs.: ${esc(e.reference)}</span>`:''}</td><td>${esc(e.phone||'—')}</td><td>${esc(e.time)}</td><td>${e.shift}</td><td><span class="pill ${e.active===false?'red':'green'}">${e.active===false?'Inativo':'Ativo'}</span></td><td><div class="actions"><button class="btn small" onclick="openEmployee('${e.id}')">Editar</button><button class="btn small" onclick="toggleEmployee('${e.id}')">${e.active===false?'Ativar':'Inativar'}</button></div></td></tr>`).join('')}</tbody></table></div>`;
 }
 function filterEmployees(){const q=document.getElementById('empSearch').value.toLowerCase();document.getElementById('employeeTable').innerHTML=employeeRows(state.employees.filter(e=>(e.name+' '+e.address+' '+(e.reference||'')).toLowerCase().includes(q)))}
@@ -231,11 +231,11 @@ function toggleEmployee(id){const e=state.employees.find(x=>x.id===id);if(!e)ret
 /* ================= IMPORTAÇÃO PDF / TXT COM SEPARAÇÃO AUTOMÁTICA ================= */
 function openImportEmployees(){
   importPreview=[];
-  modal('Importar funcionários (PDF ou Texto)',`
-    <div class="notice">Envie um arquivo <b>.pdf</b> ou <b>.txt</b>, ou cole o texto abaixo. O sistema identifica automaticamente <b>nome</b>, <b>endereço</b>, <b>referência/observação</b> e <b>telefone</b> para você revisar e confirmar o cadastro.</div>
+  modal('Importar funcionários (CSV, PDF ou Texto)',`
+    <div class="notice">Envie um arquivo <b>.csv</b>, <b>.pdf</b> ou <b>.txt</b>, ou cole o texto abaixo. O sistema identifica automaticamente <b>nome</b>, <b>endereço</b>, <b>referência/observação</b> e <b>telefone</b> para você revisar e confirmar o cadastro.</div>
     <div class="upload-box">
-      <strong>Selecionar arquivo PDF ou TXT</strong>
-      <input id="empImportFile" type="file" accept=".pdf,.txt,text/plain,application/pdf" onchange="handleImportFile(event)">
+      <strong>Selecionar arquivo CSV, PDF ou TXT</strong>
+      <input id="empImportFile" type="file" accept=".csv,.pdf,.txt,text/csv,text/plain,application/pdf" onchange="handleImportFile(event)">
       <div id="importFileStatus" class="muted" style="font-size:11px;margin-top:6px"></div>
     </div>
     <div class="field" style="margin-bottom:12px">
@@ -413,7 +413,7 @@ function analyzeImportText(){
       toast('Cole um texto ou selecione um arquivo PDF/TXT primeiro.');
       return;
     }
-    importPreview=parseEmployeesFromText(raw);
+    importPreview=(/;/.test(raw)||/^[^,\n]+,[^,\n]+/m.test(raw))?parseEmployeesFromCsv(raw):[]; if(!importPreview.length)importPreview=parseEmployeesFromText(raw);
     renderImportPreview();
     if(importPreview.length){
       toast(`${importPreview.length} registro(s) extraído(s) com sucesso!`);
@@ -752,3 +752,15 @@ Object.assign(window,{renderLoginMode,login,logout,toggleSidebar,go,openEmployee
 renderLoginMode();
 
 (async()=>{try{const r=await fetch('/api/auth/me',{credentials:'include'});if(r.ok){const me=await r.json();openSession({role:me.role==='adm'?'adm':'driver',user:me.name,email:me.email,driverId:me.role==='adm'?null:me.id});go(me.role==='adm'?'dashboard':'myroute')}}catch(e){}})();
+
+function parseEmployeesFromCsv(raw){
+  const lines=String(raw||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim());
+  if(!lines.length)return[];
+  const sep=lines[0].includes(';')?';':',';
+  const split=l=>l.split(sep).map(c=>c.trim().replace(/^"|"$/g,''));
+  let head=split(lines[0]).map(h=>h.toLowerCase());
+  const hasHead=head.some(h=>/nome|endere|telefone|horario|escala/.test(h));
+  const idx={name:0,address:1,phone:2,time:3,shift:4,reference:5};
+  if(hasHead){head.forEach((h,i)=>{if(/nome/.test(h))idx.name=i;else if(/endere/.test(h))idx.address=i;else if(/telefone|celular|whats/.test(h))idx.phone=i;else if(/horario|embarque/.test(h))idx.time=i;else if(/escala/.test(h))idx.shift=i;else if(/refer|observ/.test(h))idx.reference=i;});}
+  return lines.slice(hasHead?1:0).map(l=>{const c=split(l);return{name:c[idx.name]||'',address:c[idx.address]||'',phone:(c[idx.phone]||'').replace(/\D/g,''),time:/^\d{1,2}:\d{2}$/.test(c[idx.time]||'')?c[idx.time]:'',shift:/12x36/.test(c[idx.shift]||'')?'12x36':'5x2',reference:c[idx.reference]||''};}).filter(e=>e.name&&e.address);
+}
