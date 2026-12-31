@@ -16,7 +16,8 @@ function timingSafeEqual(a, b) {
 async function sha256(text) {
   return b64(await crypto.subtle.digest('SHA-256', enc.encode(text)));
 }
-const json = (data, status=200, headers={}) => new Response(JSON.stringify(data), {status, headers:{'Content-Type':'application/json', ...headers}});
+const SEC={'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','X-Frame-Options':'DENY','Content-Security-Policy':"default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; worker-src 'self' blob: https://cdnjs.cloudflare.com; frame-ancestors 'none'"};
+const json = (data, status=200, headers={}) => new Response(JSON.stringify(data), {status, headers:{'Content-Type':'application/json', ...SEC, ...headers}});
 async function currentUser(request, env) {
   const cookie = request.headers.get('Cookie') || '';
   const token = cookie.match(/(?:^|;\s*)session=([^;]+)/)?.[1];
@@ -30,10 +31,15 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/auth/login' && request.method === 'POST') {
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS login_attempts (ip TEXT PRIMARY KEY, count INTEGER NOT NULL DEFAULT 0, window_start TEXT NOT NULL DEFAULT (datetime('now')))").run();
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const att = await env.DB.prepare('SELECT count, window_start FROM login_attempts WHERE ip=?').bind(ip).first();
+      if (att && att.count >= 10 && (Date.now() - new Date(att.window_start+'Z').getTime()) < 15*60*1000) return json({error:'Muitas tentativas. Aguarde 15 minutos.'}, 429);
       const {email, password} = await request.json().catch(()=>({}));
+      if (typeof email !== 'string' || typeof password !== 'string' || email.length>120 || password.length>200) return json({error:'Dados inválidos.'}, 400);
       if (!email || !password) return json({error:'Informe e-mail e senha.'}, 400);
       const user = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(String(email).toLowerCase()).first();
-      if (!user) return json({error:'Credenciais inválidas.'}, 401);
+      if (!user) { await env.DB.prepare("INSERT INTO login_attempts (ip,count,window_start) VALUES (?,1,datetime('now')) ON CONFLICT(ip) DO UPDATE SET count=CASE WHEN (julianday('now')-julianday(window_start))*24*60>15 THEN 1 ELSE count+1 END, window_start=CASE WHEN (julianday('now')-julianday(window_start))*24*60>15 THEN datetime('now') ELSE window_start END").bind(ip).run(); return json({error:'Credenciais inválidas.'}, 401); }
       const hash = await pbkdf2(password, unb64(user.password_salt));
       if (!timingSafeEqual(hash, unb64(user.password_hash))) return json({error:'Credenciais inválidas.'}, 401);
       const token = b64(crypto.getRandomValues(new Uint8Array(32)));
@@ -59,7 +65,15 @@ export default {
       await env.DB.prepare("CREATE TABLE IF NOT EXISTS app_state (id INTEGER PRIMARY KEY CHECK (id=1), data TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
       if (url.pathname === '/api/state' && request.method === 'GET') {
         const row = await env.DB.prepare('SELECT data FROM app_state WHERE id=1').first();
-        return json(row ? JSON.parse(row.data) : {});
+        const data = row ? JSON.parse(row.data) : {};
+        if (user.role === 'motorista') {
+          data.routes = (data.routes||[]).filter(r => r.driverId === user.id);
+          const ids = new Set(data.routes.flatMap(r => r.employeeIds||[]));
+          data.employees = (data.employees||[]).filter(e => ids.has(e.id));
+          data.drivers = (data.drivers||[]).filter(d => d.id === user.id).map(({password, ...rest}) => rest);
+        }
+        if (Array.isArray(data.drivers)) data.drivers = data.drivers.map(({password, ...rest}) => rest);
+        return json(data);
       }
       if (url.pathname === '/api/state' && request.method === 'PUT') {
         if (user.role !== 'adm') return json({error:'Somente ADM pode alterar os dados.'}, 403);
@@ -71,6 +85,9 @@ export default {
       }
       return json({error:'Rota não implementada.'}, 404);
     }
-    return env.ASSETS.fetch(request);
+    const res = await env.ASSETS.fetch(request);
+    const out = new Response(res.body, res);
+    for (const [k,v] of Object.entries(SEC)) out.headers.set(k,v);
+    return out;
   }
 };
