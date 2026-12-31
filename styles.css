@@ -126,5 +126,5 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
 @keyframes pista{0%{background-position-x:0}100%{background-position-x:-120px}}
 @keyframes balanco{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .carro{font-size:64px;animation:dirigir 2.6s linear infinite}
-.carro span{display:inline-block;animation:balanco .35s ease-in-out infinite}
+.carro span{display:inline-block;transform:scaleX(-1);animation:balanco .35s ease-in-out infinite}
 .pista{width:100%;height:14px;margin-top:6px;background:repeating-linear-gradient(90deg,#f5c518 0 60px,transparent 60px 120px);background-size:120px 100%;animation:pista .5s linear infinite}
