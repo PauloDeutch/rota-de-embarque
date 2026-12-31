@@ -263,7 +263,7 @@ function renderLoginMode(){
     box.innerHTML=`
       <div class="notice ${drv?'':'warn'}">${drv?`Acesso exclusivo: <b>${esc(drv.name)}</b>`:'Motorista não encontrado neste navegador.'}</div>
       <div class="field"><label>Usuário</label><input id="loginUser" value="${drv?esc(drv.user):''}" placeholder="Digite seu usuário" autocomplete="username"></div>
-      <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>
+      <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="btn" style="margin-top:6px" onclick="togglePass(this)">👁️ Ver senha</button></div>
     `;
     btn.textContent='Entrar na minha área';
     hint.classList.remove('hidden');hint.innerHTML='Link exclusivo de motorista. <a href="#" onclick="location.hash=\'\';renderLoginMode();return false">Voltar ao acesso geral</a>';
@@ -278,7 +278,7 @@ function renderLoginMode(){
     const needPass=true;
     box.innerHTML=`
       <div class="field"><label>E-mail do Administrador</label><input id="loginUser" type="email" value="${esc(state.admin?.email||'paulodeustsch@gmail.com')}" placeholder="seuemail@dominio.com" autocomplete="username"></div>
-      ${needPass?`<div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>`:`<div class="notice warn">Nenhuma senha foi cadastrada ainda. Entre com seu e-mail e defina a senha em <b>Minha conta</b>.</div>`}
+      ${needPass?`<div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="btn" style="margin-top:6px" onclick="togglePass(this)">👁️ Ver senha</button></div>`:`<div class="notice warn">Nenhuma senha foi cadastrada ainda. Entre com seu e-mail e defina a senha em <b>Minha conta</b>.</div>`}
     `;
     btn.textContent='Entrar como Administrador';
     hint.textContent='';hint.classList.add('hidden');
@@ -287,12 +287,13 @@ function renderLoginMode(){
 
   box.innerHTML=`
     <div class="field"><label>Usuário</label><input id="loginUser" placeholder="Digite seu usuário" autocomplete="username"></div>
-    <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>
+    <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="btn" style="margin-top:6px" onclick="togglePass(this)">👁️ Ver senha</button></div>
   `;
   btn.textContent='Entrar como Motorista';
   hint.classList.remove('hidden');hint.textContent='Use o usuário e a senha cadastrados pelo administrador na aba Motoristas.';
 }
 
+function togglePass(btn){const i=document.getElementById('loginPass');if(!i)return;const show=i.type==='password';i.type=show?'text':'password';btn.textContent=show?'🙈 Ocultar':'👁️ Ver senha'}
 async function login(){
   const lockedId=getDriverHashId();
   const role=lockedId?'driver':document.getElementById('loginRole').value;
