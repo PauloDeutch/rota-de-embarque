@@ -197,7 +197,7 @@ function load(){
     return {admin:null,employees:[],drivers:[],routes:[],events:[]};
   }
 }
-function save(){localStorage.setItem(DBKEY,JSON.stringify(state))}
+function save(){localStorage.setItem(DBKEY,JSON.stringify(state));if(session&&session.role==='adm'){fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(state)}).catch(()=>{})}}
 function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function today(){
   const now=new Date();
@@ -318,8 +318,9 @@ async function login(){
   go('myroute');
 }
 
-function openSession(s){
+async function openSession(s){
   session=s;
+  try{const r=await fetch('/api/state');if(r.ok){const d=await r.json();if(d&&Object.keys(d).length){state={...state,...d};localStorage.setItem(DBKEY,JSON.stringify(state))}}}catch(e){}
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('navAdm').classList.toggle('hidden',s.role!=='adm');

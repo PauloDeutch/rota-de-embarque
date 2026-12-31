@@ -56,7 +56,19 @@ export default {
     if (url.pathname.startsWith('/api/')) {
       const user = await currentUser(request, env);
       if (!user) return json({error:'Não autenticado.'}, 401);
-      // TODO: rotas de employees/routes com checagem de role (adm escreve; motorista lê só as dele)
+      await env.DB.prepare("CREATE TABLE IF NOT EXISTS app_state (id INTEGER PRIMARY KEY CHECK (id=1), data TEXT NOT NULL, updated_at TEXT NOT NULL DEFAULT (datetime('now')))").run();
+      if (url.pathname === '/api/state' && request.method === 'GET') {
+        const row = await env.DB.prepare('SELECT data FROM app_state WHERE id=1').first();
+        return json(row ? JSON.parse(row.data) : {});
+      }
+      if (url.pathname === '/api/state' && request.method === 'PUT') {
+        if (user.role !== 'adm') return json({error:'Somente ADM pode alterar os dados.'}, 403);
+        const data = await request.json().catch(()=>null);
+        if (!data) return json({error:'Dados inválidos.'}, 400);
+        delete data.admin;
+        await env.DB.prepare("INSERT INTO app_state (id,data,updated_at) VALUES (1,?,datetime('now')) ON CONFLICT(id) DO UPDATE SET data=excluded.data, updated_at=datetime('now')").bind(JSON.stringify(data)).run();
+        return json({ok:true});
+      }
       return json({error:'Rota não implementada.'}, 404);
     }
     return env.ASSETS.fetch(request);
