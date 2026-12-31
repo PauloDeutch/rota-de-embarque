@@ -543,12 +543,14 @@ function driversPage(){
 function openDriver(id=''){
   const d=state.drivers.find(x=>x.id===id)||{name:'',user:'',password:'',phone:''};
   modal(id?'Editar motorista':'Novo motorista',`<form id="driverForm" class="formgrid"><div class="field full"><label>Nome completo *</label><input name="name" required value="${esc(d.name)}"></div><div class="field"><label>Usuário de acesso *</label><input name="user" required value="${esc(d.user)}"></div><div class="field"><label>Senha *</label><input name="password" required value="${esc(d.password)}"></div><div class="field full"><label>Telefone / WhatsApp</label><input name="phone" value="${esc(d.phone||'')}" placeholder="5511999999999"></div><div class="full" style="display:flex;justify-content:flex-end;gap:8px"><button type="button" class="btn" onclick="closeModal()">Cancelar</button><button class="btn primary">Salvar motorista</button></div></form>`);
-  document.getElementById('driverForm').onsubmit=ev=>{
+  document.getElementById('driverForm').onsubmit=async ev=>{
     ev.preventDefault();
     const v=Object.fromEntries(new FormData(ev.target));
     if(state.drivers.some(x=>String(x.user||'').toLowerCase()===v.user.toLowerCase()&&x.id!==id)){toast('Este usuário já está cadastrado.');return}
+    let did=id;
     if(id){const target=state.drivers.find(x=>x.id===id);Object.assign(target,v);}
-    else state.drivers.push({...v,id:uid()});
+    else {did=uid();state.drivers.push({...v,id:did});}
+    await fetch('/api/drivers/sync',{credentials:'include',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:did,name:v.name,user:v.user,password:v.password})}).catch(()=>{});
     save();closeModal();render();toast('Motorista salvo.');
   };
 }

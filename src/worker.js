@@ -93,6 +93,16 @@ export default {
         await env.DB.prepare("INSERT INTO app_state (id,data,updated_at) VALUES (1,?,datetime('now')) ON CONFLICT(id) DO UPDATE SET data=excluded.data, updated_at=datetime('now')").bind(JSON.stringify(data)).run();
         return json({ok:true});
       }
+      if (url.pathname === '/api/drivers/sync' && request.method === 'POST') {
+        if (user.role !== 'adm') return json({error:'Acesso negado.'}, 403);
+        const d = await request.json().catch(()=>({}));
+        if (!d.id || !d.user || !d.password) return json({error:'Dados incompletos.'}, 400);
+        const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+        const hash = await hashPassword(String(d.password), salt);
+        await env.DB.prepare('INSERT INTO users (id,role,name,email,password_hash,password_salt) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,email=excluded.email,password_hash=excluded.password_hash,password_salt=excluded.password_salt')
+          .bind(d.id,'motorista',d.name||d.user,String(d.user).toLowerCase(),hash,salt).run();
+        return json({ok:true});
+      }
       const adminOnly = ['/api/employees','/api/drivers','/api/roster','/api/audit','/api/routes'];
       if (adminOnly.some(r => url.pathname.startsWith(r)) && user.role !== 'adm') return json({error:'Acesso negado.'}, 403);
       if (url.pathname === '/api/driver-token' && request.method === 'POST') {
