@@ -284,16 +284,13 @@ function renderLoginMode(){
   }
 
   if(role==='adm'){
-    const email=(document.getElementById('loginUser')?.value||'').trim().toLowerCase();
-    const pass=document.getElementById('loginPass')?.value||'';
-    try{
-      const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
-      if(!r.ok){toast('E-mail ou senha incorretos.');return}
-      const me=await r.json();
-      state.admin={name:me.name,email:me.email};
-      openSession({role:'adm',user:me.name,email:me.email,driverId:null});
-      go('dashboard');
-    }catch(e){toast('Falha de conexão com o servidor.')}
+    const needPass=Boolean(state.admin.password);
+    box.innerHTML=`
+      <div class="field"><label>E-mail do Administrador</label><input id="loginUser" type="email" value="${esc(state.admin.email)}" placeholder="seuemail@dominio.com" autocomplete="username"></div>
+      ${needPass?`<div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>`:`<div class="notice warn">Nenhuma senha foi cadastrada ainda. Entre com seu e-mail e defina a senha em <b>Minha conta</b>.</div>`}
+    `;
+    btn.textContent='Entrar como Administrador';
+    hint.textContent='';hint.classList.add('hidden');
     return;
   }
 
@@ -308,38 +305,22 @@ function renderLoginMode(){
 async function login(){
   const lockedId=getDriverHashId();
   const role=lockedId?'driver':document.getElementById('loginRole').value;
-
   if(role==='adm'){
-    if(!state.admin){
-      const name=(document.getElementById('admName')?.value||'').trim()||'Administrador';
-      const email=(document.getElementById('admEmail')?.value||'').trim().toLowerCase();
-      if(!email||!email.includes('@')){toast('Informe um e-mail válido.');return}
-      state.admin={name,email,password:'',createdAt:new Date().toISOString()};
-      save();
-      openSession({role:'adm',user:name,email,driverId:null});
-      toast('ADM cadastrado! Defina sua senha em Minha conta.');
-      go('account');
-      return;
-    }
-
     const email=(document.getElementById('loginUser')?.value||'').trim().toLowerCase();
     const pass=document.getElementById('loginPass')?.value||'';
-    if(email!==state.admin.email){toast('E-mail de administrador não confere.');return}
-    if(state.admin.password && pass!==state.admin.password){toast('Senha incorreta.');return}
-    openSession({role:'adm',user:state.admin.name||'Administrador',email:state.admin.email,driverId:null});
-    if(!state.admin.password){
-      toast('Lembre-se de cadastrar sua senha em Minha conta.');
-      go('account');
-    }else{
+    try{
+      const r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password:pass})});
+      if(!r.ok){toast('E-mail ou senha incorretos.');return}
+      const me=await r.json();
+      state.admin={name:me.name,email:me.email};
+      openSession({role:'adm',user:me.name,email:me.email,driverId:null});
       go('dashboard');
-    }
+    }catch(e){toast('Falha de conexão com o servidor.')}
     return;
   }
-
   const u=(document.getElementById('loginUser')?.value||'').trim();
-  const p=document.getElementById('loginPass')?.value||'';
-  if(!u||!p){toast('Informe usuário e senha.');return}
-  const d=state.drivers.find(x=>String(x.user||'').toLowerCase()===u.toLowerCase()&&x.password===p);
+  const pass=document.getElementById('loginPass')?.value||'';
+  const d=state.drivers.find(x=>String(x.user||'').toLowerCase()===u.toLowerCase()&&x.password===pass);
   if(!d){toast('Usuário de motorista não encontrado ou senha incorreta.');return}
   if(lockedId && d.id!==lockedId){toast('Este link exclusivo pertence a outro motorista.');return}
   openSession({role:'driver',user:d.name,driverId:d.id});
