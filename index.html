@@ -92,7 +92,7 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
 .notice.warn{background:#fff9ed;border-color:#f3e4c7;color:#8c651e}
 .notice.success{background:#effaf4;border-color:#d4ecdf;color:#24744f}
 .modalback{position:fixed;inset:0;background:#0c1729a8;z-index:20;display:grid;place-items:center;padding:15px}
-.modal{background:#fff;width:min(680px,100%);max-height:90vh;overflow:auto;border:1px solid #e7ecf3;border-radius:18px;padding:24px;box-shadow:0 28px 90px rgba(8,20,40,.25)}
+.modal{background:#fff;width:min(760px,100%);max-height:90vh;overflow:auto;border:1px solid #e7ecf3;border-radius:18px;padding:24px;box-shadow:0 28px 90px rgba(8,20,40,.25)}
 .modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
 .modalhead h2{font-size:19px;margin:0;color:#182840}
 .x{border:0;background:#f0f3f8;color:#53647b;border-radius:8px;width:32px;height:32px}
@@ -122,6 +122,8 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
 .footnote{font-size:11px;color:var(--muted);margin-top:15px;line-height:1.6}
 .audit{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .audit li{font-size:12px;padding:8px 10px;border-radius:9px;background:#f8fafd;border:1px solid #edf0f5}
+.import-drop{border:2px dashed #cbd5e1;border-radius:12px;padding:18px;text-align:center;background:#f8fafc;color:#475569;margin-bottom:12px}
+.import-drop strong{display:block;color:var(--ink);margin-bottom:4px}
 @media(max-width:950px){.sidebar{width:215px}.main{margin-left:215px}.stats{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}.content{padding:23px 20px}.topbar{padding:0 20px}.loginwrap{gap:35px;padding:55px 35px}.loginwrap:after{font-size:38px;max-width:330px}}
 @media(max-width:680px){.sidebar{width:260px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:62px;padding:0 13px}.mobiletoggle{display:inline-flex}.content{padding:19px 13px}.pagehead{flex-direction:column;align-items:flex-start}.pagehead h1{font-size:24px}.stats{gap:9px}.stat{min-height:95px}.stat .num{font-size:25px}.card{padding:15px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.stophead{flex-direction:column}.topright .rolelabel{display:none}.loginwrap{display:flex;justify-content:center;padding:25px 16px}.loginwrap:before{top:22px;left:20px;font-size:8px}.loginwrap:after{display:none}.loginbox{max-width:430px;padding:25px 20px}.tablewrap{max-width:100%}.stopactions .btn{flex:1;justify-content:center}}
 </style>
@@ -175,9 +177,14 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
 <div id="toastRoot"></div>
 <input id="importFile" type="file" accept="application/json" class="hidden" onchange="importData(event)">
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
+if(window.pdfjsLib){
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+}
+
 const DBKEY='itinerario_demo_v1';
-let state=load(),session=null,currentPage='dashboard',routeTab='all';
+let state=load(),session=null,currentPage='dashboard',routeTab='all',pendingImport=[];
 
 function load(){
   try{
@@ -406,11 +413,11 @@ function recentRoutes(n){
 }
 
 function employeesPage(){
-  return head('CADASTRO','Funcionários','Cadastre e gerencie os dados, endereços, referências e horários de embarque.',`<button class="btn primary" onclick="openEmployee()">＋ Novo funcionário</button>`)
+  return head('CADASTRO','Funcionários','Cadastre e gerencie os dados, endereços, referências e horários de embarque.',`<div class="actions"><button class="btn" onclick="openImportEmployees()">📄 Importar PDF / Texto</button><button class="btn primary" onclick="openEmployee()">＋ Novo funcionário</button></div>`)
     +`<div class="card"><div class="toolbar"><input id="empSearch" placeholder="Pesquisar por nome, endereço ou referência..." oninput="filterEmployees()" style="max-width:360px;padding:10px;border:1px solid var(--line);border-radius:8px"><span class="muted">${state.employees.length} cadastro(s)</span></div><div id="employeeTable">${employeeRows(state.employees)}</div></div>`;
 }
 function employeeRows(a){
-  if(!a.length)return '<div class="empty"><b>Nenhum funcionário cadastrado</b>Use “Novo funcionário” para adicionar.</div>';
+  if(!a.length)return '<div class="empty"><b>Nenhum funcionário cadastrado</b>Use “Novo funcionário” ou “Importar PDF / Texto” para adicionar.</div>';
   return `<div class="tablewrap"><table><thead><tr><th>Funcionário</th><th>Endereço e referência</th><th>Telefone</th><th>Embarque</th><th>Escala</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map(e=>`<tr><td class="person">${esc(e.name)}</td><td>${esc(e.address)}${e.reference?`<span class="ref-note">Obs.: ${esc(e.reference)}</span>`:''}</td><td>${esc(e.phone)}</td><td>${esc(e.time)}</td><td>${e.shift}</td><td><span class="pill ${e.active===false?'red':'green'}">${e.active===false?'Inativo':'Ativo'}</span></td><td><div class="actions"><button class="btn small" onclick="openEmployee('${e.id}')">Editar</button><button class="btn small" onclick="toggleEmployee('${e.id}')">${e.active===false?'Ativar':'Inativar'}</button></div></td></tr>`).join('')}</tbody></table></div>`;
 }
 function filterEmployees(){const q=document.getElementById('empSearch').value.toLowerCase();document.getElementById('employeeTable').innerHTML=employeeRows(state.employees.filter(e=>(e.name+' '+e.address+' '+(e.reference||'')).toLowerCase().includes(q)))}
@@ -426,6 +433,200 @@ function openEmployee(id=''){
   };
 }
 function toggleEmployee(id){const e=state.employees.find(x=>x.id===id);if(!e)return;e.active=e.active===false;save();render();toast('Status atualizado.')}
+
+// ===== IMPORTAÇÃO AUTOMÁTICA (PDF / TXT / TEXTO COLADO) =====
+function openImportEmployees(){
+  pendingImport=[];
+  modal('Importar funcionários (PDF ou Texto)',`
+    <div class="notice">Envie um arquivo <b>.pdf</b> ou <b>.txt</b>, ou cole o texto abaixo. O sistema vai identificar automaticamente <b>nome</b>, <b>endereço</b> e <b>telefone</b> para você revisar e confirmar o cadastro.</div>
+    <div class="import-drop">
+      <strong>Selecionar arquivo PDF ou TXT</strong>
+      <input type="file" id="autoImportFile" accept=".pdf,.txt,application/pdf,text/plain" onchange="handleImportFile(event)">
+    </div>
+    <div class="field" style="margin-bottom:12px">
+      <label>Ou cole o texto aqui (um cadastro por bloco ou separado por linha/; / |)</label>
+      <textarea id="autoImportText" style="min-height:110px" placeholder="Exemplo 1:&#10;Nome: João Silva&#10;Endereço: Rua das Flores, 123 - Centro&#10;Telefone: (11) 99999-8888&#10;&#10;Exemplo 2:&#10;Maria Souza; Av. Paulista, 1000; 11988887777"></textarea>
+    </div>
+    <div class="formgrid" style="margin-bottom:12px">
+      <div class="field"><label>Horário padrão de embarque</label><input id="impDefaultTime" type="time" value="06:00"></div>
+      <div class="field"><label>Escala padrão</label><select id="impDefaultShift"><option>5x2</option><option>12x36</option></select></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button type="button" class="btn primary" onclick="analyzeImportText()">Analisar texto e extrair dados</button>
+      <span class="muted" id="importStatus">Aguardando arquivo ou texto...</span>
+    </div>
+    <div id="importPreview"></div>
+  `);
+}
+
+async function handleImportFile(ev){
+  const file=ev.target.files?.[0];
+  if(!file)return;
+  const statusEl=document.getElementById('importStatus');
+  statusEl.textContent='Lendo arquivo...';
+  try{
+    let text='';
+    if(file.type==='application/pdf'||file.name.toLowerCase().endsWith('.pdf')){
+      if(!window.pdfjsLib){
+        statusEl.textContent='Leitor de PDF indisponível offline. Copie o texto do PDF e cole acima.';
+        toast('Leitor de PDF requer conexão com a internet.');
+        return;
+      }
+      const buf=await file.arrayBuffer();
+      const pdf=await window.pdfjsLib.getDocument({data:buf}).promise;
+      const pages=[];
+      for(let i=1;i<=pdf.numPages;i++){
+        const page=await pdf.getPage(i);
+        const content=await page.getTextContent();
+        pages.push(content.items.map(it=>it.str+(it.hasEOL?'\n':' ')).join(''));
+      }
+      text=pages.join('\n\n');
+    }else{
+      text=await file.text();
+    }
+    document.getElementById('autoImportText').value=text.trim();
+    statusEl.textContent=`Arquivo "${file.name}" carregado.`;
+    analyzeImportText();
+  }catch(err){
+    console.error(err);
+    statusEl.textContent='Não foi possível ler este arquivo. Cole o texto manualmente.';
+    toast('Erro ao ler o arquivo.');
+  }
+}
+
+function parseEmployeesFromText(raw){
+  const text=String(raw||'').replace(/\r/g,'').trim();
+  if(!text)return [];
+  const phoneRe=/(?:\+?55\s*)?(?:\(?\d{2}\)?[\s.-]*)?\d{4,5}[\s.-]?\d{4}/g;
+  const addrKw=/\b(?:rua|r\.|avenida|av\.|alameda|al\.|travessa|tv\.|estrada|est\.|rodovia|rod\.|praça|pça|quadra|qd\.|lote|bloco|apto|apt\.|n[º°o]\.?)\b/i;
+
+  const results=[];
+  const lines=text.split('\n').map(l=>l.trim()).filter(Boolean);
+
+  // 1) Tenta blocos rotulados (Nome: / Endereço: / Telefone:)
+  if(/nome\s*[:\-]/i.test(text) && (/endere[cç]o\s*[:\-]/i.test(text)||/telefone|whatsapp|tel\.?|cel\.?/i.test(text))){
+    let cur={name:'',address:'',phone:'',reference:''};
+    const flush=()=>{if(cur.name||cur.address||cur.phone){results.push({...cur});cur={name:'',address:'',phone:'',reference:''}}};
+    for(const line of lines){
+      const mName=line.match(/^nome(?:\s+completo)?\s*[:\-]\s*(.+)$/i);
+      const mAddr=line.match(/^endere[cç]o(?:\s+de\s+embarque)?\s*[:\-]\s*(.+)$/i);
+      const mPhone=line.match(/^(?:telefone|whatsapp|tel\.?|celular|cel\.?)(?:\s*\/\s*whatsapp)?\s*[:\-]\s*(.+)$/i);
+      const mRef=line.match(/^(?:obs\.?|observa[cç][aã]o|refer[êe]ncia|ponto\s+de\s+refer[êe]ncia)\s*[:\-]\s*(.+)$/i);
+      if(mName){if(cur.name)flush();cur.name=mName[1].trim();}
+      else if(mAddr){cur.address=mAddr[1].trim();}
+      else if(mPhone){cur.phone=mPhone[1].replace(/\D/g,'');}
+      else if(mRef){cur.reference=mRef[1].trim();}
+      else if(!cur.phone && phoneRe.test(line)){const ph=line.match(phoneRe);if(ph)cur.phone=ph[0].replace(/\D/g,'');}
+    }
+    flush();
+    if(results.length)return results;
+  }
+
+  // 2) Tenta linhas estruturadas com ; | ou tab
+  for(const line of lines){
+    const sep=line.includes(';')?';':line.includes('|')?'|':line.includes('\t')?'\t':null;
+    if(sep){
+      const parts=line.split(sep).map(p=>p.trim()).filter(Boolean);
+      if(parts.length>=2){
+        let name='',address='',phone='',reference='';
+        for(const p of parts){
+          const digits=p.replace(/\D/g,'');
+          if(!phone && digits.length>=8 && digits.length<=13 && !addrKw.test(p)){phone=digits;}
+          else if(!address && (addrKw.test(p) || (name && /\d/.test(p)))){address=p;}
+          else if(!name){name=p;}
+          else if(!reference){reference=p;}
+        }
+        if(name||address||phone)results.push({name,address,phone,reference});
+      }
+    }
+  }
+  if(results.length)return results;
+
+  // 3) Heurística por blocos separados por linha em branco ou por telefone
+  const blocks=text.split(/\n\s*\n/).map(b=>b.trim()).filter(Boolean);
+  for(const block of blocks){
+    const bLines=block.split('\n').map(l=>l.trim()).filter(Boolean);
+    let name='',address='',phone='',reference='';
+    const phMatch=block.match(phoneRe);
+    if(phMatch)phone=phMatch[0].replace(/\D/g,'');
+    for(const bl of bLines){
+      const clean=bl.replace(phoneRe,'').replace(/[-–—,:;\s]+$/,'').trim();
+      if(!clean)continue;
+      if(!address && addrKw.test(clean))address=clean;
+      else if(!name)name=clean;
+      else if(!reference)reference=clean;
+    }
+    if(name||address||phone)results.push({name,address,phone,reference});
+  }
+  return results;
+}
+
+function analyzeImportText(){
+  const raw=document.getElementById('autoImportText').value;
+  const statusEl=document.getElementById('importStatus');
+  pendingImport=parseEmployeesFromText(raw);
+  if(!pendingImport.length){
+    statusEl.textContent='Nenhum registro identificado. Tente separar com Nome:, Endereço:, Telefone:.';
+    document.getElementById('importPreview').innerHTML='';
+    return;
+  }
+  statusEl.textContent=`${pendingImport.length} registro(s) encontrado(s). Revise antes de salvar.`;
+  renderImportPreview();
+}
+
+function renderImportPreview(){
+  const box=document.getElementById('importPreview');
+  if(!pendingImport.length){box.innerHTML='';return}
+  box.innerHTML=`
+    <div class="tablewrap" style="max-height:260px;overflow:auto;margin-bottom:12px">
+      <table>
+        <thead><tr><th><input type="checkbox" checked onchange="document.querySelectorAll('.imp-chk').forEach(c=>c.checked=this.checked)"></th><th>Nome</th><th>Endereço</th><th>Telefone</th><th>Obs./Ref.</th></tr></thead>
+        <tbody>
+          ${pendingImport.map((item,i)=>`
+            <tr>
+              <td><input class="imp-chk" type="checkbox" data-idx="${i}" checked></td>
+              <td><input value="${esc(item.name)}" onchange="pendingImport[${i}].name=this.value" style="min-width:140px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"></td>
+              <td><input value="${esc(item.address)}" onchange="pendingImport[${i}].address=this.value" style="min-width:190px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"></td>
+              <td><input value="${esc(item.phone)}" onchange="pendingImport[${i}].phone=this.value" style="min-width:115px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"></td>
+              <td><input value="${esc(item.reference||'')}" onchange="pendingImport[${i}].reference=this.value" style="min-width:120px;padding:6px 8px;border:1px solid var(--line);border-radius:6px"></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px">
+      <button type="button" class="btn" onclick="closeModal()">Cancelar</button>
+      <button type="button" class="btn primary" onclick="confirmImportEmployees()">Cadastrar selecionados</button>
+    </div>
+  `;
+}
+
+function confirmImportEmployees(){
+  const time=document.getElementById('impDefaultTime').value||'06:00';
+  const shift=document.getElementById('impDefaultShift').value||'5x2';
+  const checked=[...document.querySelectorAll('.imp-chk:checked')].map(c=>Number(c.dataset.idx));
+  if(!checked.length){toast('Selecione pelo menos um registro.');return}
+  let added=0;
+  for(const i of checked){
+    const it=pendingImport[i];
+    if(!it||(!it.name&&!it.address))continue;
+    state.employees.push({
+      id:uid(),
+      name:(it.name||'Sem nome').trim(),
+      address:(it.address||'').trim(),
+      reference:(it.reference||'').trim(),
+      phone:(it.phone||'').replace(/\D/g,''),
+      time,
+      shift,
+      start:today(),
+      active:true,
+      overrides:{}
+    });
+    added++;
+  }
+  save();closeModal();render();
+  toast(`${added} funcionário(s) cadastrado(s) automaticamente!`);
+}
 
 function rosterPage(){
   const month=today().slice(0,7);
@@ -676,7 +877,7 @@ function importData(ev){
 function modal(title,body){document.getElementById('modalRoot').innerHTML=`<div class="modalback" onclick="if(event.target===this)closeModal()"><div class="modal"><div class="modalhead"><h2>${title}</h2><button class="x" onclick="closeModal()">×</button></div>${body}</div></div>`}
 function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 
-Object.assign(window,{renderLoginMode,login,logout,toggleSidebar,go,openEmployee,filterEmployees,toggleEmployee,renderRoster,quickOverride,openOverride,saveOverride,openDriver,deleteDriver,copyDriverLink,openRoute,deleteRoute,setRouteTab,viewRoute,copyRoute,receiveRoute,setStop,exportData,importData,saveAdminAccount,closeModal});
+Object.assign(window,{renderLoginMode,login,logout,toggleSidebar,go,openEmployee,filterEmployees,toggleEmployee,openImportEmployees,handleImportFile,analyzeImportText,confirmImportEmployees,renderRoster,quickOverride,openOverride,saveOverride,openDriver,deleteDriver,copyDriverLink,openRoute,deleteRoute,setRouteTab,viewRoute,copyRoute,receiveRoute,setStop,exportData,importData,saveAdminAccount,closeModal});
 renderLoginMode();
 </script>
 </body>
