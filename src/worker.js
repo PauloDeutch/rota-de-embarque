@@ -54,8 +54,8 @@ export default {
       if (!user) return json({error:'Não autenticado.'}, 401);
       const {password} = await request.json().catch(()=>({}));
       if (!password || String(password).length < 6) return json({error:'Senha deve ter pelo menos 6 caracteres.'}, 400);
-      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-      const hash = await hashPassword(String(password), salt);
+      const saltBytes = crypto.getRandomValues(new Uint8Array(16)); const salt = b64(saltBytes);
+      const hash = b64(new Uint8Array(await pbkdf2(String(password), saltBytes)));
       await env.DB.prepare('UPDATE users SET password_hash=?, password_salt=? WHERE id=?').bind(hash, salt, user.id).run();
       return json({ok:true});
     }
@@ -97,8 +97,8 @@ export default {
         if (user.role !== 'adm') return json({error:'Acesso negado.'}, 403);
         const d = await request.json().catch(()=>({}));
         if (!d.id || !d.user || !d.password) return json({error:'Dados incompletos.'}, 400);
-        const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
-        const hash = await hashPassword(String(d.password), salt);
+        const saltBytes = crypto.getRandomValues(new Uint8Array(16)); const salt = b64(saltBytes);
+        const hash = b64(new Uint8Array(await pbkdf2(String(d.password), saltBytes)));
         await env.DB.prepare('INSERT INTO users (id,role,name,email,password_hash,password_salt) VALUES (?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET name=excluded.name,email=excluded.email,password_hash=excluded.password_hash,password_salt=excluded.password_salt')
           .bind(d.id,'motorista',d.name||d.user,String(d.user).toLowerCase(),hash,salt).run();
         return json({ok:true});
