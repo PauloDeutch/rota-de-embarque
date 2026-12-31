@@ -80,7 +80,7 @@ function renderLoginMode(){
     roleField.classList.add('hidden');
     const drv=state.drivers.find(x=>x.id===lockedId);
     box.innerHTML=`
-      <div class="notice ${drv?'':'warn'}">${drv?`Acesso exclusivo: <b>${esc(drv.name)}</b>`:'Motorista não encontrado neste navegador.'}</div>
+      <div class="notice ${drv?'':'warn'}">${drv?`Acesso exclusivo: <b>${esc(drv.name)}</b>`:'Motorista não encontrado.'}</div>
       <div class="field"><label>Usuário</label><input id="loginUser" value="${drv?esc(drv.user):''}" placeholder="Digite seu usuário" autocomplete="username"></div>
       <div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"><button type="button" class="btn" style="margin-top:6px" onclick="togglePass(this)">👁️ Ver senha</button></div>
     `;
@@ -197,7 +197,7 @@ function dashboardPage(){
   const pending=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='pending').length,0);
   return head('PAINEL DE CONTROLE','Bom dia, '+esc(session.user),'Acompanhe a operação de transporte e os embarques de hoje.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)
     +`<div class="grid stats">${stat('Funcionários ativos',active,'♙')}${stat('Itinerários de hoje',todayRoutes.length,'⌁')}${stat('Embarques confirmados',done,'✓')}${stat('Aguardando embarque',pending,'◷')}</div>`
-    +`<div class="grid layout2"><section class="card"><h3 class="sectiontitle">Itinerários recentes</h3>${recentRoutes(5)}</section><section class="card"><h3 class="sectiontitle">Acesso rápido</h3><div class="grid" style="grid-template-columns:1fr 1fr">${quick('♙','Cadastrar funcionário',"go('employees')")}${quick('▦','Ver escalas',"go('roster')")}${quick('⌁','Novo itinerário','openRoute()')}${quick('♧','Motoristas',"go('drivers')")}</div><div class="notice" style="margin-top:16px">As alterações ficam salvas neste navegador.</div></section></div>`;
+    +`<div class="grid layout2"><section class="card"><h3 class="sectiontitle">Itinerários recentes</h3>${recentRoutes(5)}</section><section class="card"><h3 class="sectiontitle">Acesso rápido</h3><div class="grid" style="grid-template-columns:1fr 1fr">${quick('♙','Cadastrar funcionário',"go('employees')")}${quick('▦','Ver escalas',"go('roster')")}${quick('⌁','Novo itinerário','openRoute()')}${quick('♧','Motoristas',"go('drivers')")}</div><div class="notice" style="margin-top:16px">As alterações ficam salvas no servidor.</div></section></div>`;
 }
 function quick(i,t,fn){return `<button class="btn" style="height:73px;white-space:normal;justify-content:flex-start" onclick="${fn}"><span style="font-size:19px;color:var(--blue)">${i}</span>${t}</button>`}
 function recentRoutes(n){
