@@ -1,5 +1,12 @@
 name = "rota-de-embarque"
+main = "src/worker.js"
 compatibility_date = "2026-12-30"
 
 [assets]
 directory = "."
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "rota-de-embarque-db"
+database_id = "1e8a33a3-1773-4f1d-878f-d0f5e0579fce"
