@@ -757,10 +757,10 @@ function parseEmployeesFromCsv(raw){
   const lines=String(raw||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim());
   if(!lines.length)return[];
   const sep=lines[0].includes(';')?';':',';
-  const split=l=>l.split(sep).map(c=>c.trim().replace(/^"|"$/g,''));
+  const split=l=>{const out=[];let cur='',q=false;for(const ch of l){if(ch==='"')q=!q;else if(ch===sep&&!q){out.push(cur.trim());cur='';}else cur+=ch;}out.push(cur.trim());return out;};
   let head=split(lines[0]).map(h=>h.toLowerCase());
   const hasHead=head.some(h=>/nome|endere|telefone|horario|escala/.test(h));
   const idx={name:0,address:1,phone:2,time:3,shift:4,reference:5};
   if(hasHead){head.forEach((h,i)=>{if(/nome/.test(h))idx.name=i;else if(/endere/.test(h))idx.address=i;else if(/telefone|celular|whats/.test(h))idx.phone=i;else if(/horario|embarque/.test(h))idx.time=i;else if(/escala/.test(h))idx.shift=i;else if(/refer|observ/.test(h))idx.reference=i;});}
-  return lines.slice(hasHead?1:0).map(l=>{const c=split(l);return{name:c[idx.name]||'',address:c[idx.address]||'',phone:(c[idx.phone]||'').replace(/\D/g,''),time:/^\d{1,2}:\d{2}$/.test(c[idx.time]||'')?c[idx.time]:'',shift:/12x36/.test(c[idx.shift]||'')?'12x36':'5x2',reference:c[idx.reference]||''};}).filter(e=>e.name&&e.address);
+  return lines.slice(hasHead?1:0).map(l=>{const c=split(l);return{name:c[idx.name]||'',address:c[idx.address]||'',phone:(c[idx.phone]||'').replace(/\D/g,''),time:/^\d{1,2}:\d{2}$/.test(c[idx.time]||'')?c[idx.time]:'',shift:/12x36/.test(c[idx.shift]||'')?'12x36':'5x2',reference:c[idx.reference]||'',selected:true};}).filter(e=>e.name&&e.address);
 }
