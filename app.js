@@ -1,5 +1,4 @@
 
-const DBKEY='itinerario_demo_v1';
 let state=load(),session=null,currentPage='dashboard',routeTab='all';
 let importPreview=[];
 
@@ -751,3 +750,5 @@ function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 
 Object.assign(window,{renderLoginMode,login,logout,toggleSidebar,go,openEmployee,filterEmployees,toggleEmployee,openImportEmployees,handleImportFile,analyzeImportText,updatePreviewField,toggleAllPreview,renderImportPreview,confirmImportEmployees,renderRoster,quickOverride,openOverride,saveOverride,openDriver,deleteDriver,copyDriverLink,openRoute,deleteRoute,setRouteTab,viewRoute,copyRoute,receiveRoute,setStop,exportData,importData,saveAdminAccount,closeModal});
 renderLoginMode();
+
+(async()=>{try{const r=await fetch('/api/auth/me',{credentials:'include'});if(r.ok){const me=await r.json();openSession({role:me.role==='adm'?'adm':'driver',user:me.name,email:me.email,driverId:me.role==='adm'?null:me.id});go(me.role==='adm'?'dashboard':'myroute')}}catch(e){}})();
