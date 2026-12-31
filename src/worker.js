@@ -35,7 +35,7 @@ export default {
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
       const att = await env.DB.prepare('SELECT count, window_start FROM login_attempts WHERE ip=?').bind(ip).first();
       if (att && att.count >= 10 && (Date.now() - new Date(att.window_start+'Z').getTime()) < 15*60*1000) return json({error:'Muitas tentativas. Aguarde 15 minutos.'}, 429);
-      const {email, password} = await request.json().catch(()=>({}));
+      const body = await request.json().catch(()=>({})); const email = body.email || body.user; const password = body.password;
       if (typeof email !== 'string' || typeof password !== 'string' || email.length>120 || password.length>200) return json({error:'Dados inválidos.'}, 400);
       if (!email || !password) return json({error:'Informe e-mail e senha.'}, 400);
       const user = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(String(email).toLowerCase()).first();
