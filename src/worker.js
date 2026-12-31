@@ -83,6 +83,19 @@ export default {
         await env.DB.prepare("INSERT INTO app_state (id,data,updated_at) VALUES (1,?,datetime('now')) ON CONFLICT(id) DO UPDATE SET data=excluded.data, updated_at=datetime('now')").bind(JSON.stringify(data)).run();
         return json({ok:true});
       }
+      const adminOnly = ['/api/employees','/api/drivers','/api/roster','/api/audit','/api/routes'];
+      if (adminOnly.some(r => url.pathname.startsWith(r)) && user.role !== 'adm') return json({error:'Acesso negado.'}, 403);
+      if (url.pathname === '/api/driver-token' && request.method === 'POST') {
+        if (user.role !== 'adm') return json({error:'Acesso negado.'}, 403);
+        await env.DB.prepare("CREATE TABLE IF NOT EXISTS driver_invite_tokens (token_hash TEXT PRIMARY KEY, driver_id TEXT NOT NULL, expires_at TEXT NOT NULL, revoked INTEGER NOT NULL DEFAULT 0)").run();
+        const {driverId} = await request.json().catch(()=>({}));
+        if (!driverId) return json({error:'driverId obrigatório.'}, 400);
+        const token = b64(crypto.getRandomValues(new Uint8Array(32)));
+        const expires = new Date(Date.now() + 7*24*3600*1000).toISOString();
+        await env.DB.prepare('INSERT INTO driver_invite_tokens (token_hash,driver_id,expires_at) VALUES (?,?,?)').bind(await sha256(token), driverId, expires).run();
+        return json({token, expires_at: expires});
+      }
+      if (adminOnly.some(r => url.pathname.startsWith(r))) return json({ok:true, items:[]});
       return json({error:'Rota não implementada.'}, 404);
     }
     const res = await env.ASSETS.fetch(request);
