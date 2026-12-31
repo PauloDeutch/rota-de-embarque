@@ -121,3 +121,10 @@ tbody tr:last-child td:last-child{border-bottom-right-radius:10px}
 .preview-input{width:100%;min-width:130px;padding:6px 8px;border:1px solid #dce4ef;border-radius:7px;font-size:12px}
 @media(max-width:950px){.sidebar{width:215px}.main{margin-left:215px}.stats{grid-template-columns:repeat(2,1fr)}.layout2{grid-template-columns:1fr}.content{padding:23px 20px}.topbar{padding:0 20px}.loginwrap{gap:35px;padding:55px 35px}.loginwrap:after{font-size:38px;max-width:330px}}
 @media(max-width:680px){.sidebar{width:260px;transform:translateX(-100%);transition:.2s}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:62px;padding:0 13px}.mobiletoggle{display:inline-flex}.content{padding:19px 13px}.pagehead{flex-direction:column;align-items:flex-start}.pagehead h1{font-size:24px}.stats{gap:9px}.stat{min-height:95px}.stat .num{font-size:25px}.card{padding:15px}.formgrid{grid-template-columns:1fr}.formgrid .full{grid-column:auto}.stophead{flex-direction:column}.topright .rolelabel{display:none}.loginwrap{display:flex;justify-content:center;padding:25px 16px}.loginwrap:before{top:22px;left:20px;font-size:8px}.loginwrap:after{display:none}.loginbox{max-width:430px;padding:25px 20px}.tablewrap{max-width:100%}.stopactions .btn{flex:1;justify-content:center}}
+
+@keyframes dirigir{0%{transform:translateX(-45vw)}100%{transform:translateX(45vw)}}
+@keyframes pista{0%{background-position-x:0}100%{background-position-x:-120px}}
+@keyframes balanco{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.carro{font-size:64px;animation:dirigir 2.6s linear infinite}
+.carro span{display:inline-block;animation:balanco .35s ease-in-out infinite}
+.pista{width:100%;height:14px;margin-top:6px;background:repeating-linear-gradient(90deg,#f5c518 0 60px,transparent 60px 120px);background-size:120px 100%;animation:pista .5s linear infinite}
