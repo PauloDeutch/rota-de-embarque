@@ -647,9 +647,9 @@ function accountPage(){
       ${!adm.password?`<div class="notice warn">Sua conta ainda não tem senha definida. Cadastre uma senha abaixo para proteger o acesso ao painel.</div>`:`<div class="notice success">Senha ativa cadastrada para <b>${esc(adm.email)}</b>.</div>`}
       <form onsubmit="saveAdminAccount(event)" class="formgrid">
         <div class="field full"><label>Nome do administrador *</label><input name="name" required value="${esc(adm.name)}"></div>
-        <div class="field full"><label>E-mail de acesso *</label><input name="email" type="email" required value="${esc(adm.email)}"></div>
-        <div class="field"><label>${adm.password?'Nova senha (deixe em branco para manter)':'Cadastrar senha *'}</label><input name="password" type="password" ${adm.password?'':'required'} minlength="4" placeholder="Mínimo 4 caracteres"></div>
-        <div class="field"><label>Confirmar senha</label><input name="confirm" type="password" ${adm.password?'':'required'} minlength="4" placeholder="Repita a senha"></div>
+        <div class="field full"><label>E-mail de acesso *</label><input name="email" type="email" autocomplete="username" required value="${esc(adm.email)}"></div>
+        <div class="field"><label>${adm.password?'Nova senha (deixe em branco para manter)':'Cadastrar senha *'}</label><input name="password" type="password" autocomplete="new-password" ${adm.password?'':'required'} minlength="4" placeholder="Mínimo 4 caracteres"></div>
+        <div class="field"><label>Confirmar senha</label><input name="confirm" type="password" autocomplete="new-password" ${adm.password?'':'required'} minlength="4" placeholder="Repita a senha"></div>
         <div class="full" style="display:flex;justify-content:flex-end;gap:8px;margin-top:6px">
           <button type="submit" class="btn primary">Salvar dados de acesso</button>
         </div>
