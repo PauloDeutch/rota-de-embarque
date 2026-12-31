@@ -273,20 +273,11 @@ function renderLoginMode(){
   roleField.classList.remove('hidden');
   const role=roleSelect.value;
 
-  if(role==='adm' && !state.admin){
-    box.innerHTML=`
-      <div class="field"><label>Seu nome</label><input id="admName" placeholder="Ex.: João Silva" autocomplete="name"></div>
-      <div class="field"><label>Seu e-mail de Administrador *</label><input id="admEmail" type="email" placeholder="seuemail@dominio.com" autocomplete="email"></div>
-    `;
-    btn.textContent='Cadastrar ADM e entrar';
-    hint.classList.remove('hidden');hint.textContent='Primeiro acesso: cadastre seu e-mail de administrador. Você poderá definir sua senha dentro da página ADM.';
-    return;
-  }
 
   if(role==='adm'){
-    const needPass=Boolean(state.admin.password);
+    const needPass=true;
     box.innerHTML=`
-      <div class="field"><label>E-mail do Administrador</label><input id="loginUser" type="email" value="${esc(state.admin.email)}" placeholder="seuemail@dominio.com" autocomplete="username"></div>
+      <div class="field"><label>E-mail do Administrador</label><input id="loginUser" type="email" value="${esc(state.admin?.email||'paulodeustsch@gmail.com')}" placeholder="seuemail@dominio.com" autocomplete="username"></div>
       ${needPass?`<div class="field"><label>Senha</label><input id="loginPass" type="password" placeholder="Digite sua senha" autocomplete="current-password"></div>`:`<div class="notice warn">Nenhuma senha foi cadastrada ainda. Entre com seu e-mail e defina a senha em <b>Minha conta</b>.</div>`}
     `;
     btn.textContent='Entrar como Administrador';
