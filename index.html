@@ -321,7 +321,7 @@ async function login(){
 
 async function openSession(s){
   session=s;
-  try{const r=await fetch('/api/state',{credentials:'include'});if(r.status===401||r.status===403){toast('Sessão expirada. Faça login novamente.');logout();return}if(r.ok){const d=await r.json();if(d&&Object.keys(d).length){state={...state,...d};localStorage.setItem(DBKEY,JSON.stringify(state))}}}catch(e){}
+  try{const r=await fetch('/api/state',{credentials:'include'});if(r.status===401||r.status===403){toast('Sessão expirada. Faça login novamente.');logout();return}if(r.ok){const d=await r.json();if(d&&Object.keys(d).length){state={...state,...d};}}}catch(e){}
   document.getElementById('login').classList.add('hidden');
   document.getElementById('app').classList.remove('hidden');
   document.getElementById('navAdm').classList.toggle('hidden',s.role!=='adm');
