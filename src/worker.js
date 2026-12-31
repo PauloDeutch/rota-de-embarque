@@ -49,6 +49,16 @@ export default {
       return json({id:user.id, role:user.role, name:user.name, email:user.email}, 200,
         {'Set-Cookie':`session=${token}; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=${7*24*3600}`});
     }
+    if (url.pathname === '/api/auth/change-password' && request.method === 'POST') {
+      const user = await currentUser(request, env);
+      if (!user) return json({error:'Não autenticado.'}, 401);
+      const {password} = await request.json().catch(()=>({}));
+      if (!password || String(password).length < 6) return json({error:'Senha deve ter pelo menos 6 caracteres.'}, 400);
+      const salt = b64(crypto.getRandomValues(new Uint8Array(16)));
+      const hash = await hashPassword(String(password), salt);
+      await env.DB.prepare('UPDATE users SET password_hash=?, password_salt=? WHERE id=?').bind(hash, salt, user.id).run();
+      return json({ok:true});
+    }
     if (url.pathname === '/api/auth/logout' && request.method === 'POST') {
       const cookie = request.headers.get('Cookie') || '';
       const token = cookie.match(/(?:^|;\s*)session=([^;]+)/)?.[1];

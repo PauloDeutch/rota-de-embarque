@@ -654,7 +654,7 @@ function accountPage(){
       </form>
     </div>`;
 }
-function saveAdminAccount(ev){
+async function saveAdminAccount(ev){
   ev.preventDefault();
   const f=Object.fromEntries(new FormData(ev.target));
   const email=String(f.email||'').trim().toLowerCase();
@@ -673,13 +673,14 @@ function saveAdminAccount(ev){
     password:pass?pass:(state.admin?.password||''),
     updatedAt:new Date().toISOString()
   };
+  if(pass){const r=await fetch('/api/auth/change-password',{credentials:'include',method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pass})});if(!r.ok){toast('Erro ao atualizar a senha no servidor.');return}}
   save();
   session.user=name;
   session.email=email;
   document.getElementById('sideUser').textContent=name;
   document.getElementById('avatar').textContent=name.charAt(0).toUpperCase();
   render();
-  toast('Dados de acesso salvos com sucesso.');
+  toast(pass?'Senha atualizada com sucesso. Use a nova senha no próximo acesso.':'Dados de acesso salvos com sucesso.');
 }
 
 function myroutePage(){
