@@ -751,7 +751,7 @@ function closeModal(){document.getElementById('modalRoot').innerHTML=''}
 Object.assign(window,{renderLoginMode,login,logout,toggleSidebar,go,openEmployee,filterEmployees,toggleEmployee,openImportEmployees,handleImportFile,analyzeImportText,updatePreviewField,toggleAllPreview,renderImportPreview,confirmImportEmployees,renderRoster,quickOverride,openOverride,saveOverride,openDriver,deleteDriver,copyDriverLink,openRoute,deleteRoute,setRouteTab,viewRoute,copyRoute,receiveRoute,setStop,exportData,importData,saveAdminAccount,closeModal});
 renderLoginMode();
 
-(async()=>{try{const r=await fetch('/api/auth/me',{credentials:'include'});if(r.ok){const me=await r.json();openSession({role:me.role==='adm'?'adm':'driver',user:me.name,email:me.email,driverId:me.role==='adm'?null:me.id});go(me.role==='adm'?'dashboard':'myroute')}}catch(e){}})();
+(async()=>{try{const r=await fetch('/api/auth/me',{credentials:'include'});if(r.ok){const me=await r.json();await openSession({role:me.role==='adm'?'adm':'driver',user:me.name,email:me.email,driverId:me.role==='adm'?null:me.id});go(me.role==='adm'?'dashboard':'myroute')}else{document.getElementById('login')?.classList.remove('hidden');renderLoginMode()}}catch(e){document.getElementById('login')?.classList.remove('hidden')}finally{document.getElementById('boot')?.remove()}})();
 
 function parseEmployeesFromCsv(raw){
   const lines=String(raw||'').replace(/\r\n?/g,'\n').split('\n').filter(l=>l.trim());
@@ -764,3 +764,4 @@ function parseEmployeesFromCsv(raw){
   if(hasHead){head.forEach((h,i)=>{if(/nome/.test(h))idx.name=i;else if(/endere/.test(h))idx.address=i;else if(/telefone|celular|whats/.test(h))idx.phone=i;else if(/horario|embarque/.test(h))idx.time=i;else if(/escala/.test(h))idx.shift=i;else if(/refer|observ/.test(h))idx.reference=i;});}
   return lines.slice(hasHead?1:0).map(l=>{const c=split(l);return{name:c[idx.name]||'',address:c[idx.address]||'',phone:(c[idx.phone]||'').replace(/\D/g,''),time:/^\d{1,2}:\d{2}$/.test(c[idx.time]||'')?c[idx.time]:'',shift:/12x36/.test(c[idx.shift]||'')?'12x36':'5x2',reference:c[idx.reference]||'',selected:true};}).filter(e=>e.name&&e.address);
 }
+
