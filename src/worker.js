@@ -98,6 +98,7 @@ export default {
       if (adminOnly.some(r => url.pathname.startsWith(r))) return json({ok:true, items:[]});
       return json({error:'Rota não implementada.'}, 404);
     }
+    if (/\.(toml|sql|sh|md)$/.test(url.pathname) || url.pathname.startsWith('/src/') || url.pathname.startsWith('/migrations/')) return json({error:'Não encontrado.'}, 404);
     const res = await env.ASSETS.fetch(request);
     const out = new Response(res.body, res);
     for (const [k,v] of Object.entries(SEC)) out.headers.set(k,v);
