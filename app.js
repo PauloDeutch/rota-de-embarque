@@ -195,7 +195,7 @@ function dashboardPage(){
   const todayRoutes=state.routes.filter(r=>r.date===today());
   const done=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='done').length,0);
   const pending=state.routes.reduce((n,r)=>n+r.stops.filter(s=>s.status==='pending').length,0);
-  return head('PAINEL DE CONTROLE','Bom dia, '+esc(session.user),'Acompanhe a operação de transporte e os embarques de hoje.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)
+  return head('PAINEL DE CONTROLE','Bom dia, '+esc(session.user),'Acompanhe a operação de transporte e os embarques de hoje.',`<div class="actions"><button class="btn" onclick="openSyncRoute()">⇅ Sincronizar lista (copiar e colar)</button><button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button></div>`)
     +`<div class="grid stats">${stat('Funcionários ativos',active,'♙')}${stat('Itinerários de hoje',todayRoutes.length,'⌁')}${stat('Embarques confirmados',done,'✓')}${stat('Aguardando embarque',pending,'◷')}</div>`
     +`<div class="grid layout2"><section class="card"><h3 class="sectiontitle">Itinerários recentes</h3>${recentRoutes(5)}</section><section class="card"><h3 class="sectiontitle">Acesso rápido</h3><div class="grid" style="grid-template-columns:1fr 1fr">${quick('♙','Cadastrar funcionário',"go('employees')")}${quick('▦','Ver escalas',"go('roster')")}${quick('⌁','Novo itinerário','openRoute()')}${quick('♧','Motoristas',"go('drivers')")}</div><div class="notice" style="margin-top:16px">As alterações ficam salvas no servidor.</div></section></div>`;
 }
@@ -565,7 +565,7 @@ function driverName(id){return state.drivers.find(d=>d.id===id)?.name||'Motorist
 
 function routesPage(){
   const a=[...state.routes].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
-  return head('OPERAÇÃO','Itinerários','Monte as paradas, atribua um motorista e acompanhe as confirmações.',`<button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button>`)
+  return head('OPERAÇÃO','Itinerários','Monte as paradas, atribua um motorista e acompanhe as confirmações.',`<div class="actions"><button class="btn" onclick="openSyncRoute()">⇅ Sincronizar lista (copiar e colar)</button><button class="btn primary" onclick="openRoute()">＋ Criar itinerário</button></div>`)
     +`<div class="card"><div class="tabs"><button class="${routeTab==='all'?'active':''}" onclick="setRouteTab('all')">Todos</button><button class="${routeTab==='pending'?'active':''}" onclick="setRouteTab('pending')">Aguardando recebimento</button><button class="${routeTab==='received'?'active':''}" onclick="setRouteTab('received')">Recebidos</button></div><div id="routeList">${routeRows(filterRoutes(a),true)}</div></div>`;
 }
 function setRouteTab(t){routeTab=t;render()}
@@ -768,3 +768,53 @@ function parseEmployeesFromCsv(raw){
   return lines.slice(hasHead?1:0).map(l=>{const c=split(l);return{name:c[idx.name]||'',address:c[idx.address]||'',phone:(c[idx.phone]||'').replace(/\D/g,''),time:/^\d{1,2}:\d{2}$/.test(c[idx.time]||'')?c[idx.time]:'',shift:/12x36/.test(c[idx.shift]||'')?'12x36':'5x2',reference:c[idx.reference]||'',selected:true};}).filter(e=>e.name&&e.address);
 }
 
+
+function normName(x){return String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()}
+function openSyncRoute(){
+  modal('Sincronizar itinerário (copiar e colar)',`
+    <div class="notice">Cole a lista do itinerário com horários. O sistema reconhece cada nome, sincroniza com os funcionários cadastrados e monta o itinerário na ordem dos horários.</div>
+    <div class="field" style="margin-bottom:12px"><label>Lista do itinerário</label>
+    <textarea id="syncRaw" rows="8" placeholder="Ex.:&#10;07:00 Agatha&#10;07:00 Angela&#10;09:00 Karina&#10;11:00 Silvana"></textarea></div>
+    <div class="formgrid" style="margin-bottom:12px">
+      <div class="field"><label>Data</label><input id="syncDate" type="date" value="${today()}"></div>
+      <div class="field"><label>Motorista</label><select id="syncDriver">${state.drivers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+      <button type="button" class="btn primary" onclick="analyzeSyncRoute()">Analisar e sincronizar</button>
+    </div>
+    <div id="syncPreview"></div>`);
+}
+let syncStops=[];
+function analyzeSyncRoute(){
+  const raw=document.getElementById('syncRaw').value||'';
+  syncStops=[];let curTime='';
+  for(const line of raw.split('\n')){
+    const t=line.trim();if(!t)continue;
+    const tm=t.match(/(\d{1,2})[:h](\d{2})?/);
+    if(tm)curTime=String(tm[1]).padStart(2,'0')+':'+(tm[2]||'00');
+    const clean=t.replace(/\d{1,2}[:h]\d{0,2}/g,'').replace(/^[-–•\d.)\s]+/,'').trim();
+    if(!clean)continue;
+    for(const part of clean.split(/[,;]/)){
+      const name=part.trim();if(!name)continue;
+      const emp=state.employees.find(e=>normName(e.name)===normName(name))||state.employees.find(e=>normName(e.name).startsWith(normName(name))||normName(name).startsWith(normName(e.name)));
+      syncStops.push({name,time:curTime||'07:00',employeeId:emp?emp.id:null,address:emp?emp.address:''});
+    }
+  }
+  syncStops.sort((a,b)=>a.time.localeCompare(b.time));
+  const ok=syncStops.filter(s=>s.employeeId).length;
+  document.getElementById('syncPreview').innerHTML=syncStops.length?`
+    <b>${syncStops.length} parada(s) · ${ok} sincronizada(s) com cadastro</b>
+    <div class="timeline" style="margin:10px 0">${syncStops.map((s,i)=>`<div class="stop"><div class="stophead"><div><div class="stopname">${i+1}. ${esc(s.name)}</div><div class="stopaddress">${esc(s.time)} · ${s.employeeId?esc(s.address):'⚠ Não encontrado no cadastro'}</div></div><span class="pill ${s.employeeId?'green':'red'}">${s.employeeId?'Sincronizado':'Sem cadastro'}</span></div></div>`).join('')}</div>
+    <div style="display:flex;justify-content:flex-end;gap:8px"><button class="btn" onclick="closeModal()">Cancelar</button>
+    <button class="btn primary" onclick="confirmSyncRoute()">Criar itinerário sincronizado</button></div>`
+    :'<div class="empty">Nenhum nome reconhecido. Confira a lista colada.</div>';
+}
+function confirmSyncRoute(){
+  const stops=syncStops.filter(s=>s.employeeId);
+  if(!stops.length){toast('Nenhum funcionário sincronizado.');return}
+  const date=document.getElementById('syncDate').value||today();
+  const driverId=document.getElementById('syncDriver').value;
+  state.routes.push({id:uid(),date,time:stops[0].time,driverId,note:'Sincronizado por lista',received:false,finished:false,created:new Date().toISOString(),
+    stops:stops.map(s=>({employeeId:s.employeeId,time:s.time,status:'pending'}))});
+  save();closeModal();render();toast('Itinerário sincronizado criado com '+stops.length+' parada(s).');
+}
