@@ -240,7 +240,7 @@ function openImportEmployees(){
     </div>
     <div class="field" style="margin-bottom:12px">
       <label>Ou cole o texto aqui (um cadastro por bloco ou separado por linha / ; / |)</label>
-      <textarea id="importRawText" rows="5" placeholder="Ex.:&#10;1 Agatha Rua Seraphim Banietti 1080, condomínio Serra Azul&#10;2 João Silva | Av. Brasil 500 | 15999998888"></textarea>
+      <textarea id="importRawText" rows="5" placeholder="Ex.:&#10;1 Maria Silva Rua Exemplo 100, Bairro Centro&#10;2 João Silva | Av. Brasil 500 | 15999998888"></textarea>
     </div>
     <div class="formgrid" style="margin-bottom:12px">
       <div class="field"><label>Horário padrão de embarque</label><input id="importDefaultTime" type="time" value="06:00"></div>
@@ -774,7 +774,7 @@ function openSyncRoute(){
   modal('Sincronizar itinerário (copiar e colar)',`
     <div class="notice">Cole a lista do itinerário com horários. O sistema reconhece cada nome, sincroniza com os funcionários cadastrados e monta o itinerário na ordem dos horários.</div>
     <div class="field" style="margin-bottom:12px"><label>Lista do itinerário</label>
-    <textarea id="syncRaw" rows="8" placeholder="Ex.:&#10;07:00 Agatha&#10;07:00 Angela&#10;09:00 Karina&#10;11:00 Silvana"></textarea></div>
+    <textarea id="syncRaw" rows="8" placeholder="Ex.:&#10;07:00 Maria&#10;07:00 João&#10;09:00 Ana&#10;11:00 Carlos"></textarea></div>
     <div class="formgrid" style="margin-bottom:12px">
       <div class="field"><label>Data</label><input id="syncDate" type="date" value="${today()}"></div>
       <div class="field"><label>Motorista</label><select id="syncDriver">${state.drivers.map(d=>`<option value="${d.id}">${esc(d.name)}</option>`).join('')}</select></div>
